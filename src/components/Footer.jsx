@@ -1,7 +1,7 @@
 import React from 'react';
 import { Globe, Phone, Mail, MapPin, Clock, ArrowUpRight } from 'lucide-react';
 
-export default function Footer({ onOpenModal }) {
+export default function Footer({ onOpenModal, onOpenAdmin }) {
   return (
     <div style={{ background: '#0b1120', color: '#ffffff' }}>
       
@@ -170,10 +170,27 @@ export default function Footer({ onOpenModal }) {
               <a href="#" style={{ width: '36px', height: '36px', borderRadius: '50%', background: '#1e293b', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', fontWeight: '800', fontSize: '0.78rem' }}>YT</a>
             </div>
 
-            <div style={{ display: 'flex', gap: '24px', color: '#94a3b8' }}>
+            <div style={{ display: 'flex', gap: '24px', color: '#94a3b8', alignItems: 'center' }}>
               <a href="#" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy Policy</a>
               <a href="#" style={{ color: 'inherit', textDecoration: 'none' }}>Terms Conditions</a>
               <a href="#" style={{ color: 'inherit', textDecoration: 'none' }}>Cookie Policy</a>
+              {onOpenAdmin && (
+                <button
+                  onClick={onOpenAdmin}
+                  style={{
+                    background: 'rgba(0, 102, 255, 0.15)',
+                    color: '#60a5fa',
+                    border: '1px solid rgba(0, 102, 255, 0.4)',
+                    padding: '4px 10px',
+                    borderRadius: '6px',
+                    fontSize: '0.8rem',
+                    fontWeight: '700',
+                    cursor: 'pointer'
+                  }}
+                >
+                  🔒 Staff CRM Access
+                </button>
+              )}
             </div>
           </div>
 
