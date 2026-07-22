@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Globe, Phone, Mail, Clock, ArrowRight, Menu, X, Sparkles, ShieldCheck } from 'lucide-react';
 
-export default function Navbar({ onOpenModal, onOpenAdmin }) {
+export default function Navbar({ onOpenModal }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredLink, setHoveredLink] = useState(null);
@@ -243,32 +243,7 @@ export default function Navbar({ onOpenModal, onOpenAdmin }) {
             </div>
 
             {/* CTA Button & Mobile Hamburger (Sleek, compact padding so it fits completely within bounds) */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '8px' : '10px', flexShrink: 0 }}>
-              {onOpenAdmin && (
-                <button
-                  onClick={onOpenAdmin}
-                  className="desktop-links"
-                  style={{
-                    background: '#f8fafc',
-                    color: '#0f172a',
-                    border: '1px solid #cbd5e1',
-                    padding: '8px 14px',
-                    borderRadius: '999px',
-                    fontWeight: '700',
-                    fontSize: '0.8rem',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    transition: 'all 0.2s'
-                  }}
-                  title="Staff & Admin CRM Access"
-                >
-                  <ShieldCheck size={14} color="#0066ff" />
-                  <span>CRM Admin</span>
-                </button>
-              )}
-
+            <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '8px' : '12px', flexShrink: 0 }}>
               <button 
                 onClick={() => onOpenModal('Free Eligibility Check')} 
                 className="desktop-cta"
