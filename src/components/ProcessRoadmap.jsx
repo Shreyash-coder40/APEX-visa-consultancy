@@ -3,7 +3,7 @@ import { ArrowRight, UserCheck, Search, FileText, Layers, ShieldCheck, Plane, Aw
 
 export default function ProcessRoadmap({ onOpenModal }) {
   const [activeStep, setActiveStep] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 1024 : false);
 
   useEffect(() => {
@@ -211,11 +211,31 @@ export default function ProcessRoadmap({ onOpenModal }) {
           <h2 style={{ fontSize: isMobile ? '1.8rem' : '2.4rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif', lineHeight: '1.2' }}>
             Your 7-Step Path to Global Success
           </h2>
-          <p style={{ maxWidth: '640px', margin: '8px auto 0', color: '#475569', fontSize: isMobile ? '0.9rem' : '1rem', lineHeight: '1.5' }}>
+          <p style={{ maxWidth: '640px', margin: '8px auto 16px', color: '#475569', fontSize: isMobile ? '0.9rem' : '1rem', lineHeight: '1.5' }}>
             {isMobile 
-              ? 'Tap any step along our interactive roadmap below or watch as our guide walks you through your complete study abroad timeline.'
-              : 'Click any step along our curved student journey below or watch the interactive guide walk you from initial counseling to on-campus arrival.'}
+              ? 'Tap any step along our interactive roadmap below or play the guide.'
+              : 'Hover over any step along our curved student journey below or play the interactive guide to walk from initial counseling to on-campus arrival.'}
           </p>
+          <button 
+            onClick={() => setIsAutoPlaying(!isAutoPlaying)}
+            style={{
+              background: isAutoPlaying ? '#f8fafc' : '#0066ff',
+              color: isAutoPlaying ? '#0f172a' : '#ffffff',
+              border: isAutoPlaying ? '1px solid #cbd5e1' : 'none',
+              padding: '8px 16px',
+              borderRadius: '999px',
+              fontWeight: '700',
+              fontSize: '0.85rem',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              boxShadow: isAutoPlaying ? 'none' : '0 4px 12px rgba(0, 102, 255, 0.25)',
+              transition: 'all 0.2s ease'
+            }}
+          >
+            {isAutoPlaying ? '⏸ Pause Animation' : '▶ Play Animation'}
+          </button>
         </div>
 
         {/* DESKTOP ONLY: 1000px CURVED ARCH / BRIDGE CONTAINER */}
@@ -256,9 +276,8 @@ export default function ProcessRoadmap({ onOpenModal }) {
                   return (
                     <div
                       key={idx}
-                      onClick={() => {
-                        handleUserInteraction(idx);
-                      }}
+                      onMouseEnter={() => handleUserInteraction(idx)}
+                      onClick={() => handleUserInteraction(idx)}
                       style={{
                         position: 'absolute',
                         left: `${pos.x}px`,
