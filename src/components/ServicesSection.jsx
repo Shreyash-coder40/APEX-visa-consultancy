@@ -2,11 +2,22 @@ import React from 'react';
 import { ArrowUpRight, GraduationCap, Briefcase, FileCheck, Globe, Users, ShieldCheck } from 'lucide-react';
 
 export default function ServicesSection({ onOpenModal }) {
+  const [windowWidth, setWindowWidth] = React.useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
+
+  React.useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const isMobile = windowWidth <= 768;
+  const isTablet = windowWidth <= 1024 && windowWidth > 768;
+
   return (
-    <div style={{ background: '#0b1120', color: '#ffffff', paddingBottom: '100px' }}>
+    <div style={{ background: '#0b1120', color: '#ffffff', paddingBottom: isMobile ? '30px' : '50px' }}>
       
       {/* 1. OUR SERVICES (Dark Navy section exact to ApexVisa video) */}
-      <section id="services" style={{ padding: '100px 0', position: 'relative', overflow: 'hidden', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+      <section id="services" style={{ padding: isMobile ? '40px 0' : '60px 0', position: 'relative', overflow: 'hidden', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
         
         {/* Exclusive Blurred Background Image (`immigration-xperts...`) for #services */}
         <div style={{
@@ -31,7 +42,7 @@ export default function ServicesSection({ onOpenModal }) {
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
           
           {/* Header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '60px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '40px' }}>
             <div>
               <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
                 • OUR SERVICES
@@ -47,7 +58,7 @@ export default function ServicesSection({ onOpenModal }) {
           </div>
 
           {/* 3-Card Grid exact to ApexVisa video with Transparent Glassmorphic Cards & Smooth Hover Animations */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '30px', marginBottom: '50px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: isMobile ? '20px' : '30px', marginBottom: isMobile ? '20px' : '30px' }}>
             
             {/* Card 1: Interview Preparation */}
             <div 
@@ -63,17 +74,17 @@ export default function ServicesSection({ onOpenModal }) {
               <div style={{ padding: '30px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
                   <h3 style={{ fontSize: '1.6rem', fontWeight: '800', color: '#fff', fontFamily: 'Outfit, sans-serif' }}>
-                    Interview Preparation
+                    University Admissions
                   </h3>
                   <button 
-                    onClick={() => onOpenModal('Interview Preparation')}
+                    onClick={() => onOpenModal('University Admissions')}
                     style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'background 0.2s' }}
                   >
                     <ArrowUpRight size={22} />
                   </button>
                 </div>
                 <p style={{ color: '#94a3b8', fontSize: '1rem', lineHeight: '1.6' }}>
-                  A successful visa interview can be a crucial step in securing your approval. Our former consular officers conduct simulated 1-on-1 mock interviews to build unbreakable confidence.
+                  A successful admission can be a crucial step. We help you pick the right university.
                 </p>
               </div>
             </div>
@@ -92,17 +103,17 @@ export default function ServicesSection({ onOpenModal }) {
               <div style={{ padding: '30px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
                   <h3 style={{ fontSize: '1.6rem', fontWeight: '800', color: '#fff', fontFamily: 'Outfit, sans-serif' }}>
-                    Study Abroad Guidance
+                    Visa Processing
                   </h3>
                   <button 
-                    onClick={() => onOpenModal('Study Abroad Guidance')}
+                    onClick={() => onOpenModal('Visa Processing')}
                     style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'background 0.2s' }}
                   >
                     <ArrowUpRight size={22} />
                   </button>
                 </div>
                 <p style={{ color: '#94a3b8', fontSize: '1rem', lineHeight: '1.6' }}>
-                  Achieve your international education goals with comprehensive study abroad advisory, direct university placement across 2,400+ campuses, and guaranteed scholarship matching.
+                  Achieve your international education goals with comprehensive study abroad visa advisory, and step-by-step guidance.
                 </p>
               </div>
             </div>
@@ -121,17 +132,17 @@ export default function ServicesSection({ onOpenModal }) {
               <div style={{ padding: '30px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
                   <h3 style={{ fontSize: '1.6rem', fontWeight: '800', color: '#fff', fontFamily: 'Outfit, sans-serif' }}>
-                    Immigration Consultation
+                    Scholarship Guidance
                   </h3>
                   <button 
-                    onClick={() => onOpenModal('Immigration Consultation')}
+                    onClick={() => onOpenModal('Scholarship Guidance')}
                     style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'background 0.2s' }}
                   >
                     <ArrowUpRight size={22} />
                   </button>
                 </div>
                 <p style={{ color: '#94a3b8', fontSize: '1rem', lineHeight: '1.6' }}>
-                  Navigating immigration laws and permanent residency requirements can be complex. Our licensed specialists design step-by-step pathways tailored to your family's timeline.
+                  Navigating scholarships can be complex. Our licensed specialists design step-by-step pathways tailored to your timeline.
                 </p>
               </div>
             </div>
@@ -143,7 +154,7 @@ export default function ServicesSection({ onOpenModal }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
               <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="Counselor avatar" style={{ width: '48px', height: '48px', borderRadius: '50%', border: '2px solid #3b82f6', objectFit: 'cover' }} />
               <span style={{ fontSize: '1.05rem', fontWeight: '600', color: '#e2e8f0' }}>
-                Expert immigration guidance for students, professionals, families, and entrepreneurs worldwide.
+                From selecting the right country and university to securing your visa and settling abroad, we provide end-to-end support for your international journey.
               </span>
             </div>
             <a 
@@ -159,7 +170,7 @@ export default function ServicesSection({ onOpenModal }) {
       </section>
 
       {/* 2. WHAT WE OFFER (Light section exact to ApexVisa video copy) */}
-      <section style={{ padding: '100px 0', position: 'relative', overflow: 'hidden', borderTop: '1px solid #e2e8f0', color: '#0f172a' }}>
+      <section style={{ padding: isMobile ? '40px 0' : '60px 0', position: 'relative', overflow: 'hidden', borderTop: '1px solid #e2e8f0', color: '#0f172a' }}>
         
         {/* Exclusive Background Image Layer ONLY for Immigration Solutions Designed For Your Global Future section (`#offer`) */}
         <div style={{
@@ -182,71 +193,71 @@ export default function ServicesSection({ onOpenModal }) {
 
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
           
-          <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 60px auto' }}>
-            <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#0066ff', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
+          <div style={{ textAlign: 'center', maxWidth: '720px', margin: isMobile ? '0 auto 20px auto' : '0 auto 40px auto' }}>
+            <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#0066ff', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
               • WHAT WE OFFER
             </div>
-            <h2 style={{ fontSize: '2.8rem', fontWeight: '800', lineHeight: '1.2', color: '#0f172a', marginBottom: '18px', fontFamily: 'Outfit, sans-serif' }}>
-              Immigration Solutions Designed For Your Global Future
+            <h2 style={{ fontSize: isMobile ? '2rem' : '2.4rem', fontWeight: '800', lineHeight: '1.2', color: '#0f172a', marginBottom: '12px', fontFamily: 'Outfit, sans-serif' }}>
+              Comprehensive Immigration Services
             </h2>
-            <p style={{ color: '#475569', fontSize: '1.1rem', lineHeight: '1.6' }}>
-              From visa applications and documentation to permanent residency pathways, our experienced consultants provide personalized guidance at every step.
+            <p style={{ color: '#475569', fontSize: isMobile ? '1rem' : '1.1rem', lineHeight: '1.5' }}>
+              From selecting the right country and university to securing your visa and settling abroad, we provide end-to-end support for your international journey.
             </p>
           </div>
 
           {/* 2 Big Feature Cards with floating counters exact to video */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: '40px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(320px, 1fr))', gap: isMobile ? '20px' : '30px' }}>
             
             {/* Card 1: Study Abroad & Student Visa */}
-            <div style={{ background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(12px)', border: '1px solid #ffffff', borderRadius: '32px', padding: '40px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 20px 45px rgba(0, 0, 0, 0.08)' }}>
+            <div style={{ background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(12px)', border: '1px solid #ffffff', borderRadius: '24px', padding: isMobile ? '24px' : '30px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 20px 45px rgba(0, 0, 0, 0.08)' }}>
               <div>
-                <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: '#0066ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', marginBottom: '24px' }}>
-                  <GraduationCap size={34} />
+                <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#0066ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', marginBottom: '16px' }}>
+                  <GraduationCap size={24} />
                 </div>
-                <h3 style={{ fontSize: '2rem', fontWeight: '800', color: '#0f172a', marginBottom: '16px', fontFamily: 'Outfit, sans-serif' }}>
+                <h3 style={{ fontSize: isMobile ? '1.5rem' : '1.7rem', fontWeight: '800', color: '#0f172a', marginBottom: '12px', fontFamily: 'Outfit, sans-serif' }}>
                   Study Abroad & Student Visa Assistance
                 </h3>
-                <p style={{ color: '#475569', fontSize: '1.05rem', lineHeight: '1.6', marginBottom: '32px' }}>
+                <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: '1.5', marginBottom: '20px' }}>
                   We provide step-by-step support throughout the application process, helping students confidently pursue educational opportunities across top international destinations.
                 </p>
               </div>
 
               {/* Floating Live Stats Pill exact to ApexVisa video */}
-              <div style={{ display: 'flex', gap: '20px', borderTop: '1px solid #e2e8f0', paddingTop: '24px' }}>
+              <div style={{ display: 'flex', gap: '16px', borderTop: '1px solid #e2e8f0', paddingTop: '16px' }}>
                 <div>
-                  <div style={{ fontSize: '2.2rem', fontWeight: '800', color: '#0066ff', fontFamily: 'Outfit, sans-serif' }}>36+</div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: '#64748b' }}>Global Destination Programs</div>
+                  <div style={{ fontSize: '1.8rem', fontWeight: '800', color: '#0066ff', fontFamily: 'Outfit, sans-serif' }}>36+</div>
+                  <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#64748b' }}>Global Destination Programs</div>
                 </div>
-                <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: '20px' }}>
-                  <div style={{ fontSize: '2.2rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>18K+</div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: '#64748b' }}>Successful Visa Applications</div>
+                <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: '16px' }}>
+                  <div style={{ fontSize: '1.8rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>18K+</div>
+                  <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#64748b' }}>Successful Visa Applications</div>
                 </div>
               </div>
             </div>
 
-            {/* Card 2: Work Permit & Skilled Migration */}
-            <div style={{ background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(12px)', border: '1px solid #ffffff', borderRadius: '32px', padding: '40px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 20px 45px rgba(0, 0, 0, 0.08)' }}>
+            {/* Card 2: Pre-Departure Briefing */}
+            <div style={{ background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(12px)', border: '1px solid #ffffff', borderRadius: '24px', padding: isMobile ? '24px' : '30px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 20px 45px rgba(0, 0, 0, 0.08)' }}>
               <div>
-                <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', marginBottom: '24px' }}>
-                  <Briefcase size={34} />
+                <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', marginBottom: '16px' }}>
+                  <Briefcase size={24} />
                 </div>
-                <h3 style={{ fontSize: '2rem', fontWeight: '800', color: '#0f172a', marginBottom: '16px', fontFamily: 'Outfit, sans-serif' }}>
-                  Work Permit & Skilled Migration Programs
+                <h3 style={{ fontSize: isMobile ? '1.5rem' : '1.7rem', fontWeight: '800', color: '#0f172a', marginBottom: '12px', fontFamily: 'Outfit, sans-serif' }}>
+                  Pre-Departure Briefing
                 </h3>
-                <p style={{ color: '#475569', fontSize: '1.05rem', lineHeight: '1.6', marginBottom: '32px' }}>
-                  From eligibility assessment to application submission, our team ensures a smooth and transparent process designed to maximize your chances of success.
+                <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: '1.5', marginBottom: '20px' }}>
+                  From pre-departure guidance to accommodation support, our team ensures a smooth transition to your new destination.
                 </p>
               </div>
 
               {/* Floating Live Stats Pill exact to ApexVisa video */}
-              <div style={{ display: 'flex', gap: '20px', borderTop: '1px solid #e2e8f0', paddingTop: '24px' }}>
+              <div style={{ display: 'flex', gap: '16px', borderTop: '1px solid #e2e8f0', paddingTop: '16px' }}>
                 <div>
-                  <div style={{ fontSize: '2.2rem', fontWeight: '800', color: '#0066ff', fontFamily: 'Outfit, sans-serif' }}>50+</div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: '#64748b' }}>Global Destination Programs</div>
+                  <div style={{ fontSize: '1.8rem', fontWeight: '800', color: '#0066ff', fontFamily: 'Outfit, sans-serif' }}>50+</div>
+                  <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#64748b' }}>Global Destination Programs</div>
                 </div>
-                <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: '20px' }}>
-                  <div style={{ fontSize: '2.2rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>25K+</div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: '#64748b' }}>Successful Visa Applications</div>
+                <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: '16px' }}>
+                  <div style={{ fontSize: '1.8rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>25K+</div>
+                  <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#64748b' }}>Successful Visa Applications</div>
                 </div>
               </div>
             </div>
@@ -254,16 +265,16 @@ export default function ServicesSection({ onOpenModal }) {
           </div>
 
           {/* Bottom Expert Bar */}
-          <div style={{ marginTop: '50px', background: 'rgba(239, 246, 255, 0.96)', backdropFilter: 'blur(12px)', border: '1px solid #bfdbfe', borderRadius: '24px', padding: '24px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px', boxShadow: '0 15px 35px rgba(0, 0, 0, 0.06)' }}>
+          <div style={{ marginTop: isMobile ? '30px' : '40px', background: 'rgba(239, 246, 255, 0.96)', backdropFilter: 'blur(12px)', border: '1px solid #bfdbfe', borderRadius: '20px', padding: isMobile ? '20px' : '24px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px', boxShadow: '0 15px 35px rgba(0, 0, 0, 0.06)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80" alt="Consultant" style={{ width: '52px', height: '52px', borderRadius: '50%', objectFit: 'cover' }} />
-              <span style={{ fontSize: '1.08rem', fontWeight: '700', color: '#1e3a8a' }}>
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80" alt="Consultant" style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover' }} />
+              <span style={{ fontSize: '1rem', fontWeight: '700', color: '#1e3a8a' }}>
                 Expert immigration guidance for students, professionals, families, and entrepreneurs worldwide.
               </span>
             </div>
             <button 
               onClick={() => onOpenModal('Book Free Consultation')}
-              style={{ background: '#0066ff', color: '#fff', border: 'none', padding: '14px 28px', borderRadius: '999px', fontWeight: '700', fontSize: '0.95rem', cursor: 'pointer', boxShadow: '0 6px 16px rgba(0, 102, 255, 0.25)' }}
+              style={{ background: '#0066ff', color: '#fff', border: 'none', padding: '12px 24px', borderRadius: '999px', fontWeight: '700', fontSize: '0.95rem', cursor: 'pointer', boxShadow: '0 6px 16px rgba(0, 102, 255, 0.25)', width: isMobile ? '100%' : 'auto' }}
             >
               Book Free Consultation
             </button>

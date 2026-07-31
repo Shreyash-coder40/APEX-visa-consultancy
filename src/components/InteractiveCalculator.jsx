@@ -59,7 +59,7 @@ export default function InteractiveCalculator({ onOpenModal }) {
   const eligibilityScore = getEligibilityScore();
 
   return (
-    <section id="calculator" style={{ padding: '120px 0', position: 'relative', overflow: 'hidden', borderTop: '1px solid #bfdbfe', borderBottom: '1px solid #bfdbfe', color: '#0f172a' }}>
+    <section id="calculator" style={{ padding: isMobile ? '40px 0' : '80px 0', position: 'relative', overflow: 'hidden', borderTop: '1px solid #bfdbfe', borderBottom: '1px solid #bfdbfe', color: '#0f172a' }}>
       
       {/* Exclusive Background Image Layer ONLY for Study Abroad Cost & Eligibility Estimator (`#calculator`) */}
       <div style={{
@@ -83,11 +83,11 @@ export default function InteractiveCalculator({ onOpenModal }) {
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
         
         {/* Section Header with ApexVisa High-Contrast Crisp Typography */}
-        <div style={{ textAlign: 'center', marginBottom: isMobile ? '36px' : '50px' }}>
-          <div style={{ display: 'inline-block', background: '#eff6ff', color: '#0066ff', padding: '6px 18px', borderRadius: '999px', fontSize: '0.82rem', fontWeight: '800', letterSpacing: '0.08em', marginBottom: '16px', textTransform: 'uppercase' }}>
+        <div style={{ textAlign: 'center', marginBottom: isMobile ? '24px' : '40px' }}>
+          <div style={{ display: 'inline-block', background: '#eff6ff', color: '#0066ff', padding: '6px 18px', borderRadius: '999px', fontSize: '0.82rem', fontWeight: '800', letterSpacing: '0.08em', marginBottom: '12px', textTransform: 'uppercase' }}>
             • INTERACTIVE STUDENT TOOLKIT
           </div>
-          <h2 style={{ fontSize: isMobile ? '2.1rem' : '2.8rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif', lineHeight: '1.2' }}>
+          <h2 style={{ fontSize: isMobile ? '2rem' : '2.6rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif', lineHeight: '1.2' }}>
             Study Abroad Cost & Eligibility Estimator
           </h2>
           <p style={{ maxWidth: '660px', margin: '14px auto 0', color: '#475569', fontSize: isMobile ? '0.98rem' : '1.1rem', lineHeight: '1.65' }}>
@@ -165,18 +165,18 @@ export default function InteractiveCalculator({ onOpenModal }) {
         </div>
 
         {/* Tab Content Panel */}
-        <div style={{ background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(16px)', padding: isMobile ? '24px 16px' : '52px', borderRadius: isMobile ? '24px' : '32px', border: '1px solid #ffffff', boxShadow: '0 25px 50px rgba(15, 23, 42, 0.12)' }}>
+        <div style={{ background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(16px)', padding: isMobile ? '24px 16px' : '40px', borderRadius: '24px', border: '1px solid #ffffff', boxShadow: '0 25px 50px rgba(15, 23, 42, 0.12)' }}>
           
           {activeTab === 'cost' && (
-            <div className="calculator-split-grid" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(340px, 1fr))', gap: isMobile ? '32px' : '50px', alignItems: 'center' }}>
+            <div className="calculator-split-grid" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: isMobile ? '32px' : '40px', alignItems: 'center' }}>
               
               {/* Inputs */}
               <div>
-                <h3 style={{ fontSize: isMobile ? '1.5rem' : '1.9rem', fontWeight: '800', marginBottom: isMobile ? '20px' : '28px', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>
+                <h3 style={{ fontSize: isMobile ? '1.5rem' : '1.7rem', fontWeight: '800', marginBottom: isMobile ? '20px' : '24px', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>
                   Configure Your Study Plan
                 </h3>
                 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '20px' : '26px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '16px' : '20px' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: '700', color: '#0f172a', marginBottom: '10px' }}>Target Country</label>
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -280,7 +280,7 @@ export default function InteractiveCalculator({ onOpenModal }) {
               </div>
 
               {/* Output Results Card (High-Trust Navy ApexVisa Card) */}
-              <div style={{ background: '#0f172a', color: '#ffffff', padding: isMobile ? '24px 18px' : '42px', borderRadius: isMobile ? '20px' : '28px', border: '1px solid #1e293b', boxShadow: '0 25px 50px rgba(15, 23, 42, 0.18)' }}>
+              <div style={{ background: '#0f172a', color: '#ffffff', padding: isMobile ? '20px' : '32px', borderRadius: '24px', border: '1px solid #1e293b', boxShadow: '0 25px 50px rgba(15, 23, 42, 0.18)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '8px' }}>
                   <span style={{ background: '#0066ff', color: '#ffffff', padding: '6px 14px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.06em' }}>
                     YEAR 1 FINANCIAL BLUEPRINT
@@ -290,14 +290,14 @@ export default function InteractiveCalculator({ onOpenModal }) {
                   </span>
                 </div>
 
-                <div style={{ fontSize: isMobile ? '2.4rem' : '3.4rem', fontWeight: '800', color: '#ffffff', lineHeight: '1.1', marginBottom: '8px', fontFamily: 'Outfit, sans-serif' }}>
+                <div style={{ fontSize: isMobile ? '2.4rem' : '3rem', fontWeight: '800', color: '#ffffff', lineHeight: '1.1', marginBottom: '8px', fontFamily: 'Outfit, sans-serif' }}>
                   ${costData.total.toLocaleString()}
                 </div>
-                <div style={{ fontSize: isMobile ? '0.88rem' : '0.95rem', color: '#94a3b8', marginBottom: '24px' }}>
+                <div style={{ fontSize: isMobile ? '0.88rem' : '0.95rem', color: '#94a3b8', marginBottom: '20px' }}>
                   Estimated Total Requirement ({country} {country === 'UK' ? 'GBP Equivalent' : country === 'Germany' ? 'EUR Equivalent' : 'Currency'})
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', borderTop: '1px solid rgba(255,255,255,0.12)', borderBottom: '1px solid rgba(255,255,255,0.12)', padding: '20px 0', marginBottom: '24px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderTop: '1px solid rgba(255,255,255,0.12)', borderBottom: '1px solid rgba(255,255,255,0.12)', padding: '16px 0', marginBottom: '20px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: isMobile ? '0.92rem' : '1.02rem', gap: '10px' }}>
                     <span style={{ color: '#cbd5e1' }}>Tuition Fee Component</span>
                     <span style={{ fontWeight: '800', color: '#ffffff' }}>${tuitionBudget.toLocaleString()}</span>
@@ -312,9 +312,9 @@ export default function InteractiveCalculator({ onOpenModal }) {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '12px', alignItems: 'center', background: 'rgba(0, 102, 255, 0.18)', padding: '14px', borderRadius: '16px', marginBottom: '24px', borderLeft: '4px solid #0066ff' }}>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'center', background: 'rgba(0, 102, 255, 0.18)', padding: '12px', borderRadius: '16px', marginBottom: '20px', borderLeft: '4px solid #0066ff' }}>
                   <Sparkles size={20} color="#60a5fa" style={{ flexShrink: 0 }} />
-                  <div style={{ fontSize: isMobile ? '0.85rem' : '0.9rem', color: '#e2e8f0', lineHeight: '1.5' }}>
+                  <div style={{ fontSize: isMobile ? '0.85rem' : '0.9rem', color: '#e2e8f0', lineHeight: '1.4' }}>
                     Our scholarship matching engine automatically screens you for <strong>Up to $8,000 in Merit Scholarships</strong> when our counselor reviews your transcripts!
                   </div>
                 </div>
@@ -323,8 +323,8 @@ export default function InteractiveCalculator({ onOpenModal }) {
                   onClick={() => onOpenModal(`Cost Plan: ${country} ${degree}`)}
                   style={{
                     width: '100%',
-                    padding: isMobile ? '16px' : '18px',
-                    borderRadius: '16px',
+                    padding: isMobile ? '14px' : '16px',
+                    borderRadius: '14px',
                     background: '#0066ff',
                     color: '#ffffff',
                     fontSize: isMobile ? '0.95rem' : '1.05rem',
@@ -348,12 +348,12 @@ export default function InteractiveCalculator({ onOpenModal }) {
           )}
 
           {activeTab === 'eligibility' && (
-            <div className="calculator-split-grid" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(340px, 1fr))', gap: isMobile ? '32px' : '50px', alignItems: 'center' }}>
+            <div className="calculator-split-grid" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: isMobile ? '32px' : '40px', alignItems: 'center' }}>
               <div>
-                <h3 style={{ fontSize: isMobile ? '1.5rem' : '1.9rem', fontWeight: '800', marginBottom: isMobile ? '20px' : '28px', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>
+                <h3 style={{ fontSize: isMobile ? '1.5rem' : '1.7rem', fontWeight: '800', marginBottom: isMobile ? '20px' : '24px', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>
                   Check Visa Approval Probability
                 </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '18px' : '24px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '16px' : '20px' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: '700', color: '#0f172a', marginBottom: '10px' }}>English Language Proficiency</label>
                     <select 
@@ -396,9 +396,9 @@ export default function InteractiveCalculator({ onOpenModal }) {
                 </div>
               </div>
 
-              <div style={{ background: '#0f172a', color: '#ffffff', padding: isMobile ? '24px 18px' : '42px', borderRadius: isMobile ? '20px' : '28px', border: '1px solid #1e293b', boxShadow: '0 25px 50px rgba(15, 23, 42, 0.18)', textAlign: 'center' }}>
-                <div style={{ width: isMobile ? '96px' : '120px', height: isMobile ? '96px' : '120px', borderRadius: '50%', background: 'rgba(16, 185, 129, 0.15)', border: '3px solid #10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px auto', boxShadow: '0 10px 25px rgba(16, 185, 129, 0.25)' }}>
-                  <span style={{ fontSize: isMobile ? '2.1rem' : '2.6rem', fontWeight: '800', color: '#10b981', fontFamily: 'Outfit, sans-serif' }}>{eligibilityScore}%</span>
+              <div style={{ background: '#0f172a', color: '#ffffff', padding: isMobile ? '20px' : '32px', borderRadius: '24px', border: '1px solid #1e293b', boxShadow: '0 25px 50px rgba(15, 23, 42, 0.18)', textAlign: 'center' }}>
+                <div style={{ width: isMobile ? '80px' : '100px', height: isMobile ? '80px' : '100px', borderRadius: '50%', background: 'rgba(16, 185, 129, 0.15)', border: '3px solid #10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto', boxShadow: '0 10px 25px rgba(16, 185, 129, 0.25)' }}>
+                  <span style={{ fontSize: isMobile ? '1.8rem' : '2.2rem', fontWeight: '800', color: '#10b981', fontFamily: 'Outfit, sans-serif' }}>{eligibilityScore}%</span>
                 </div>
                 
                 <span style={{ background: '#10b981', color: '#ffffff', padding: '6px 16px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '800', letterSpacing: '0.06em' }}>
@@ -440,8 +440,8 @@ export default function InteractiveCalculator({ onOpenModal }) {
           )}
 
           {activeTab === 'pr' && (
-            <div className="calculator-pr-grid" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: isMobile ? '20px' : '30px' }}>
-              <div style={{ background: '#f8fafc', padding: isMobile ? '24px 18px' : '36px', borderRadius: '24px', border: '1.5px solid #e2e8f0', boxShadow: '0 10px 25px rgba(15, 23, 42, 0.04)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div className="calculator-pr-grid" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: isMobile ? '20px' : '24px' }}>
+              <div style={{ background: '#f8fafc', padding: isMobile ? '20px' : '28px', borderRadius: '24px', border: '1.5px solid #e2e8f0', boxShadow: '0 10px 25px rgba(15, 23, 42, 0.04)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <div style={{ display: 'inline-block', background: '#eff6ff', color: '#0066ff', padding: '6px 14px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '800', marginBottom: '16px' }}>
                     • CANADA TRACK
@@ -456,7 +456,7 @@ export default function InteractiveCalculator({ onOpenModal }) {
                 </div>
               </div>
 
-              <div style={{ background: '#f8fafc', padding: isMobile ? '24px 18px' : '36px', borderRadius: '24px', border: '1.5px solid #e2e8f0', boxShadow: '0 10px 25px rgba(15, 23, 42, 0.04)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div style={{ background: '#f8fafc', padding: isMobile ? '20px' : '28px', borderRadius: '24px', border: '1.5px solid #e2e8f0', boxShadow: '0 10px 25px rgba(15, 23, 42, 0.04)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <div style={{ display: 'inline-block', background: '#eff6ff', color: '#0066ff', padding: '6px 14px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '800', marginBottom: '16px' }}>
                     • AUSTRALIA TRACK
@@ -471,7 +471,7 @@ export default function InteractiveCalculator({ onOpenModal }) {
                 </div>
               </div>
 
-              <div style={{ background: '#f8fafc', padding: isMobile ? '24px 18px' : '36px', borderRadius: '24px', border: '1.5px solid #e2e8f0', boxShadow: '0 10px 25px rgba(15, 23, 42, 0.04)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div style={{ background: '#f8fafc', padding: isMobile ? '20px' : '28px', borderRadius: '24px', border: '1.5px solid #e2e8f0', boxShadow: '0 10px 25px rgba(15, 23, 42, 0.04)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <div style={{ display: 'inline-block', background: '#eff6ff', color: '#0066ff', padding: '6px 14px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '800', marginBottom: '16px' }}>
                     • UK & EUROPE TRACK

@@ -231,8 +231,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .country-card {
-  flex: 0 0 410px;
-  height: 540px;
+  flex: 0 0 340px;
+  height: 420px;
   border-radius: 28px;
   position: relative;
   overflow: hidden;
@@ -619,7 +619,7 @@ body, html, #root {
   }
   .country-card {
     flex: 0 0 88% !important;
-    height: 440px !important;
+    height: 360px !important;
   }
 
   /* Card padding scaling */
@@ -651,7 +651,7 @@ body, html, #root {
   }
   .country-card {
     flex: 0 0 94% !important;
-    height: 400px !important;
+    height: 320px !important;
   }
   .modal-content {
     padding: 20px 16px !important;

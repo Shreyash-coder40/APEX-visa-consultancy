@@ -32,7 +32,7 @@ export default function WhyChooseUs({ onOpenModal }) {
     <div style={{ background: 'linear-gradient(180deg, #f0f7ff 0%, #e8f3ff 50%, #f0f7ff 100%)', color: '#0f172a', overflowX: 'hidden' }}>
       
       {/* 1. ABOUT APEXVISA SECTION */}
-      <section id="about" style={{ padding: isMobile ? '60px 0' : '100px 0', borderBottom: '1px solid #f1f5f9', position: 'relative', overflow: 'hidden' }}>
+      <section id="about" style={{ padding: isMobile ? '40px 0' : '60px 0', borderBottom: '1px solid #f1f5f9', position: 'relative', overflow: 'hidden' }}>
         
         {/* Exclusive Background Image Layer ONLY for About Us section (`#about`) */}
         <div style={{
@@ -55,7 +55,7 @@ export default function WhyChooseUs({ onOpenModal }) {
 
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '0 18px' : '0 24px', position: 'relative', zIndex: 2 }}>
           
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.1fr 0.9fr', gap: isMobile ? '48px' : '64px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.1fr 0.9fr', gap: isMobile ? '32px' : '48px', alignItems: 'center' }}>
             
             {/* Left Collage with Floating Sydney Stamp */}
             <div style={{ position: 'relative', paddingBottom: isMobile ? '24px' : '0px' }}>
@@ -105,23 +105,27 @@ export default function WhyChooseUs({ onOpenModal }) {
             <div>
               <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#0066ff', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Award size={18} />
-                <span>ABOUT APEXVISA</span>
+                <span>OUR STORY</span>
               </div>
 
-              <h2 style={{ fontSize: isMobile ? '2.1rem' : '2.8rem', fontWeight: '800', lineHeight: '1.2', color: '#0f172a', marginBottom: '22px', fontFamily: 'Outfit, sans-serif' }}>
-                Building Brighter Futures Through Trusted Immigration Solutions
+              <h2 style={{ fontSize: isMobile ? '2.1rem' : '2.6rem', fontWeight: '800', lineHeight: '1.2', color: '#0f172a', marginBottom: '16px', fontFamily: 'Outfit, sans-serif' }}>
+                Apex is a well established education consultant
               </h2>
 
-              <p style={{ fontSize: isMobile ? '1rem' : '1.1rem', color: '#475569', lineHeight: '1.7', marginBottom: '24px' }}>
-                From visa applications and documentation to permanent residency pathways, our experienced consultants provide personalized guidance at every step.
+              <p style={{ fontSize: isMobile ? '1rem' : '1.1rem', color: '#475569', lineHeight: '1.7', marginBottom: '16px' }}>
+                Working as an authorized representative of various universities in U.K, Ireland, Australia, Canada, New Zealand and USA.
+              </p>
+              
+              <p style={{ fontSize: isMobile ? '0.95rem' : '1.05rem', color: '#475569', lineHeight: '1.7', marginBottom: '24px' }}>
+                Established in 2002 with a mission to assist students in India access the best educational facilities abroad. Since inception, Apex has secured admission for more than 1000 students in top colleges abroad and helped many secure scholarships and financial aid.
               </p>
 
               <div style={{ background: '#f8fafc', borderLeft: '4px solid #0066ff', padding: isMobile ? '16px 18px' : '18px 24px', borderRadius: '12px', marginBottom: '32px' }}>
                 <h4 style={{ fontSize: isMobile ? '1.12rem' : '1.25rem', fontWeight: '800', color: '#0f172a', marginBottom: '6px' }}>
-                  15+ Years of Excellence in Immigration & Visa Consulting
+                  Our Core Objective
                 </h4>
                 <p style={{ fontSize: '0.95rem', color: '#64748b', margin: 0 }}>
-                  With deep industry knowledge and a client-first approach, we simplify complex immigration processes and help applicants navigate opportunities across the world’s most sought-after destinations.
+                  Apex constantly strives to disseminate comprehensive information related to top universities abroad through our rich database of various colleges and courses, providing complete support facilities to students aspiring to study abroad.
                 </p>
               </div>
 
@@ -155,7 +159,7 @@ export default function WhyChooseUs({ onOpenModal }) {
       </section>
 
       {/* 2. WHY CHOOSE APEXVISA & METRIC COUNTERS SECTION */}
-      <section id="why-us" style={{ padding: isMobile ? '60px 0' : '100px 0', position: 'relative', overflow: 'hidden', borderTop: '1px solid #bfdbfe' }}>
+      <section id="why-us" style={{ padding: isMobile ? '40px 0' : '60px 0', position: 'relative', overflow: 'hidden', borderTop: '1px solid #bfdbfe' }}>
         
         {/* Exclusive Blurred Background Image */}
         <div style={{
@@ -179,7 +183,7 @@ export default function WhyChooseUs({ onOpenModal }) {
 
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '0 18px' : '0 24px', position: 'relative', zIndex: 2 }}>
           
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.1fr', gap: isMobile ? '48px' : '64px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.1fr', gap: isMobile ? '32px' : '48px', alignItems: 'center' }}>
             
             {/* Left Copy & Animated Counters */}
             <div>
@@ -188,54 +192,45 @@ export default function WhyChooseUs({ onOpenModal }) {
                 <span>WHY CHOOSE APEXVISA</span>
               </div>
 
-              <h2 style={{ fontSize: isMobile ? '2.1rem' : '2.8rem', fontWeight: '800', lineHeight: '1.2', color: '#0f172a', marginBottom: '22px', fontFamily: 'Outfit, sans-serif' }}>
-                Start Your Global Journey With The Right Immigration Partner
+              <h2 style={{ fontSize: isMobile ? '2.1rem' : '2.6rem', fontWeight: '800', lineHeight: '1.2', color: '#0f172a', marginBottom: '16px', fontFamily: 'Outfit, sans-serif' }}>
+                Start Your Global Journey With The Right Partner
               </h2>
 
               <p style={{ fontSize: isMobile ? '1rem' : '1.1rem', color: '#475569', lineHeight: '1.7', marginBottom: '40px' }}>
-                From visa assessments and documentation to application submission and approval support, we simplify every stage of your immigration journey while maximizing your chances of success.
+                Integrity, excellence, and a student-first approach guide everything we do in helping you achieve your educational and career goals.
               </p>
 
-              {/* Percentage Counters Responsive Grid */}
-              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '20px' }}>
+              {/* Mission and Vision Grid */}
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: '20px' }}>
+                
+                {/* Mission */}
                 <div 
                   style={{ background: 'rgba(255, 255, 255, 0.72)', backdropFilter: 'blur(16px)', padding: '24px', borderRadius: '20px', boxShadow: '0 10px 25px rgba(0,0,0,0.05)', border: '1px solid rgba(255,255,255,0.8)', transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)', cursor: 'pointer' }}
                   onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-6px) scale(1.03)'; e.currentTarget.style.borderColor = '#0066ff'; e.currentTarget.style.boxShadow = '0 18px 36px rgba(0, 102, 255, 0.22)'; e.currentTarget.style.background = 'rgba(255, 255, 255, 0.94)'; }}
                   onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.8)'; e.currentTarget.style.boxShadow = '0 10px 25px rgba(0,0,0,0.05)'; e.currentTarget.style.background = 'rgba(255, 255, 255, 0.72)'; }}
                 >
-                  <div style={{ fontSize: '2.6rem', fontWeight: '800', color: '#0066ff', fontFamily: 'Outfit, sans-serif', lineHeight: '1' }}>
-                    {animatedStats.success}%
+                  <div style={{ fontSize: '1.3rem', fontWeight: '800', color: '#0066ff', fontFamily: 'Outfit, sans-serif', lineHeight: '1', marginBottom: '12px' }}>
+                    Our Mission
                   </div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: '#475569', marginTop: '8px' }}>
-                    Successful Application Rate
+                  <div style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.6' }}>
+                    To make quality international education accessible to every aspiring student through expert guidance, personalized support, and transparent processes.
                   </div>
                 </div>
 
+                {/* Vision */}
                 <div 
                   style={{ background: 'rgba(255, 255, 255, 0.72)', backdropFilter: 'blur(16px)', padding: '24px', borderRadius: '20px', boxShadow: '0 10px 25px rgba(0,0,0,0.05)', border: '1px solid rgba(255,255,255,0.8)', transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)', cursor: 'pointer' }}
                   onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-6px) scale(1.03)'; e.currentTarget.style.borderColor = '#0066ff'; e.currentTarget.style.boxShadow = '0 18px 36px rgba(0, 102, 255, 0.22)'; e.currentTarget.style.background = 'rgba(255, 255, 255, 0.94)'; }}
                   onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.8)'; e.currentTarget.style.boxShadow = '0 10px 25px rgba(0,0,0,0.05)'; e.currentTarget.style.background = 'rgba(255, 255, 255, 0.72)'; }}
                 >
-                  <div style={{ fontSize: '2.6rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif', lineHeight: '1' }}>
-                    {animatedStats.strategy}%
+                  <div style={{ fontSize: '1.3rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif', lineHeight: '1', marginBottom: '12px' }}>
+                    Our Vision
                   </div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: '#475569', marginTop: '8px' }}>
-                    Proven Immigration Strategies
+                  <div style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.6' }}>
+                    To be the leading global platform connecting students with world-class educational opportunities and creating inspiring success stories worldwide.
                   </div>
                 </div>
 
-                <div 
-                  style={{ background: 'rgba(255, 255, 255, 0.72)', backdropFilter: 'blur(16px)', padding: '24px', borderRadius: '20px', boxShadow: '0 10px 25px rgba(0,0,0,0.05)', border: '1px solid rgba(255,255,255,0.8)', transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)', cursor: 'pointer' }}
-                  onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-6px) scale(1.03)'; e.currentTarget.style.borderColor = '#0066ff'; e.currentTarget.style.boxShadow = '0 18px 36px rgba(0, 102, 255, 0.22)'; e.currentTarget.style.background = 'rgba(255, 255, 255, 0.94)'; }}
-                  onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.8)'; e.currentTarget.style.boxShadow = '0 10px 25px rgba(0,0,0,0.05)'; e.currentTarget.style.background = 'rgba(255, 255, 255, 0.72)'; }}
-                >
-                  <div style={{ fontSize: '2.6rem', fontWeight: '800', color: '#0066ff', fontFamily: 'Outfit, sans-serif', lineHeight: '1' }}>
-                    {animatedStats.speed}%
-                  </div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: '#475569', marginTop: '8px' }}>
-                    Fast-Track Filing Support
-                  </div>
-                </div>
               </div>
             </div>
 

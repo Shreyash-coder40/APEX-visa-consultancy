@@ -94,10 +94,10 @@ export default function TestimonialsFAQ({ onOpenModal }) {
     <div style={{ background: 'linear-gradient(180deg, #f0f7ff 0%, #e8f3ff 50%, #f0f7ff 100%)', color: '#0f172a' }}>
       
       {/* 1. REAL IMMIGRATION JOURNEYS & CLIENT VOICES */}
-      <section id="faq-testimonials" style={{ padding: isMobile ? '60px 0' : '100px 0', borderBottom: '1px solid #e2e8f0' }}>
+      <section id="faq-testimonials" style={{ padding: isMobile ? '40px 0' : '60px 0', borderBottom: '1px solid #e2e8f0' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '0 16px' : '0 24px' }}>
           
-          <div style={{ textAlign: 'center', marginBottom: isMobile ? '36px' : '50px' }}>
+          <div style={{ textAlign: 'center', marginBottom: isMobile ? '24px' : '36px' }}>
             <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#0066ff', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
               • SUCCESS STORIES
             </div>
@@ -112,7 +112,7 @@ export default function TestimonialsFAQ({ onOpenModal }) {
             style={{ 
               display: 'grid', 
               gap: isMobile ? '16px' : '20px', 
-              marginBottom: isMobile ? '50px' : '80px'
+              marginBottom: isMobile ? '36px' : '50px'
             }}
           >
             {SUCCESS_STORIES.map((s, idx) => (
@@ -192,10 +192,10 @@ export default function TestimonialsFAQ({ onOpenModal }) {
       </section>
 
       {/* 2. MEET THE PROFESSIONALS GUIDING GLOBAL TEAM */}
-      <section style={{ padding: isMobile ? '60px 0' : '100px 0', background: '#0b1120', color: '#ffffff' }}>
+      <section style={{ padding: isMobile ? '40px 0' : '60px 0', background: '#0b1120', color: '#ffffff' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '0 16px' : '0 24px' }}>
           
-          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: isMobile ? '40px' : '60px' }}>
+          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: isMobile ? '30px' : '40px' }}>
             <div>
               <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
                 • OUR IMMIGRATION EXPERTS
@@ -245,10 +245,10 @@ export default function TestimonialsFAQ({ onOpenModal }) {
       </section>
 
       {/* 3. FAQ ACCORDION & FLOATING QUICK CONTACT CARD */}
-      <section style={{ padding: isMobile ? '60px 0' : '100px 0', background: '#ffffff', color: '#0f172a' }}>
+      <section style={{ padding: isMobile ? '40px 0' : '60px 0', background: '#ffffff', color: '#0f172a' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '0 16px' : '0 24px' }}>
           
-          <div style={{ textAlign: 'center', marginBottom: isMobile ? '40px' : '60px' }}>
+          <div style={{ textAlign: 'center', marginBottom: isMobile ? '30px' : '40px' }}>
             <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#0066ff', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
               • FREQUENTLY ASKED QUESTIONS
             </div>
@@ -314,7 +314,7 @@ export default function TestimonialsFAQ({ onOpenModal }) {
                     <Phone size={20} />
                   </div>
                   <div>
-                    <div style={{ fontSize: isMobile ? '1.05rem' : '1.15rem', fontWeight: '800', color: '#fff' }}>+1 (800) 456-7890</div>
+                    <div style={{ fontSize: isMobile ? '1.05rem' : '1.15rem', fontWeight: '800', color: '#fff' }}>090525 27952</div>
                     <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>Call Us On</div>
                   </div>
                 </div>
@@ -334,7 +334,7 @@ export default function TestimonialsFAQ({ onOpenModal }) {
                     <MapPin size={20} />
                   </div>
                   <div>
-                    <div style={{ fontSize: isMobile ? '1.05rem' : '1.15rem', fontWeight: '800', color: '#fff' }}>225 Global Avenue, Toronto, ON, Canada</div>
+                    <div style={{ fontSize: isMobile ? '0.9rem' : '1rem', fontWeight: '800', color: '#fff', lineHeight: '1.4' }}>Flat No. 202, 7-1-621, Sahara Apartment, Besides S.R. Nagar Metro Station, Sanjeeva Reddy Nagar, Hyderabad, Telangana - 500038</div>
                     <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>Reach out at</div>
                   </div>
                 </div>

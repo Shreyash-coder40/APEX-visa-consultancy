@@ -3,6 +3,7 @@ import { ArrowRight, UserCheck, Search, FileText, Layers, ShieldCheck, Plane, Aw
 
 export default function ProcessRoadmap({ onOpenModal }) {
   const [activeStep, setActiveStep] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 1024 : false);
 
   useEffect(() => {
@@ -86,13 +87,19 @@ export default function ProcessRoadmap({ onOpenModal }) {
     }
   ];
 
-  // Auto cycle along the arch every 2 seconds
+  // Auto cycle along the arch every 3.5 seconds, but stop if user interacts
   useEffect(() => {
+    if (!isAutoPlaying) return;
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % STEPS.length);
-    }, 2000);
+    }, 3500);
     return () => clearInterval(interval);
-  }, []);
+  }, [isAutoPlaying]);
+  
+  const handleUserInteraction = (newStep) => {
+    setIsAutoPlaying(false);
+    setActiveStep(newStep);
+  };
 
   const current = STEPS[activeStep];
 
@@ -103,8 +110,9 @@ export default function ProcessRoadmap({ onOpenModal }) {
     
     // Quadratic Bezier formula matching SVG M 40 280 Q 500 40 960 280 exactly
     // Peak is at Y = 160px, ends at Y = 280px (well below section header text to prevent any overlap)
+    // Compressed curve to save vertical space
     const x = Math.pow(1 - t, 2) * 40 + 2 * (1 - t) * t * 500 + Math.pow(t, 2) * 960;
-    const y = Math.pow(1 - t, 2) * 280 + 2 * (1 - t) * t * 40 + Math.pow(t, 2) * 280;
+    const y = Math.pow(1 - t, 2) * 180 + 2 * (1 - t) * t * 20 + Math.pow(t, 2) * 180;
     
     return { x, y };
   };
@@ -148,7 +156,7 @@ export default function ProcessRoadmap({ onOpenModal }) {
   }, []);
 
   return (
-    <section id="roadmap" style={{ padding: '120px 0', background: 'linear-gradient(180deg, #f0f7ff 0%, #e8f3ff 50%, #f0f7ff 100%)', color: '#0f172a', position: 'relative', overflow: 'hidden', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
+    <section id="roadmap" style={{ padding: isMobile ? '32px 0' : '40px 0', background: 'linear-gradient(180deg, #f0f7ff 0%, #e8f3ff 50%, #f0f7ff 100%)', color: '#0f172a', position: 'relative', overflow: 'hidden', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
       
       {/* High-Fidelity Dotted Wireframe Globe & Orbital Background */}
       <div style={{ position: 'absolute', top: isMobile ? '5%' : '-15%', left: isMobile ? '-10%' : '-18%', width: isMobile ? '120%' : '1150px', height: isMobile ? '100%' : '1150px', pointerEvents: 'none', zIndex: 0, opacity: isMobile ? 0.35 : 1 }}>
@@ -196,14 +204,14 @@ export default function ProcessRoadmap({ onOpenModal }) {
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '0 16px' : '0 24px', position: 'relative', zIndex: 10 }}>
         
         {/* Section Header with High-Contrast Crisp Typography */}
-        <div style={{ textAlign: 'center', marginBottom: isMobile ? '32px' : '60px' }}>
-          <div style={{ display: 'inline-block', background: '#eff6ff', color: '#0066ff', padding: '6px 18px', borderRadius: '999px', fontSize: '0.82rem', fontWeight: '800', letterSpacing: '0.08em', marginBottom: '16px', textTransform: 'uppercase' }}>
+        <div style={{ textAlign: 'center', marginBottom: isMobile ? '16px' : '24px' }}>
+          <div style={{ display: 'inline-block', background: '#eff6ff', color: '#0066ff', padding: '6px 18px', borderRadius: '999px', fontSize: '0.82rem', fontWeight: '800', letterSpacing: '0.08em', marginBottom: '12px', textTransform: 'uppercase' }}>
             • STUDENT JOURNEY
           </div>
-          <h2 style={{ fontSize: isMobile ? '2.1rem' : '2.8rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif', lineHeight: '1.2' }}>
+          <h2 style={{ fontSize: isMobile ? '1.8rem' : '2.4rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif', lineHeight: '1.2' }}>
             Your 7-Step Path to Global Success
           </h2>
-          <p style={{ maxWidth: '640px', margin: '14px auto 0', color: '#475569', fontSize: isMobile ? '0.98rem' : '1.1rem', lineHeight: '1.65' }}>
+          <p style={{ maxWidth: '640px', margin: '8px auto 0', color: '#475569', fontSize: isMobile ? '0.9rem' : '1rem', lineHeight: '1.5' }}>
             {isMobile 
               ? 'Tap any step along our interactive roadmap below or watch as our guide walks you through your complete study abroad timeline.'
               : 'Click any step along our curved student journey below or watch the interactive guide walk you from initial counseling to on-campus arrival.'}
@@ -212,14 +220,14 @@ export default function ProcessRoadmap({ onOpenModal }) {
 
         {/* DESKTOP ONLY: 1000px CURVED ARCH / BRIDGE CONTAINER */}
         {!isMobile && (
-          <div style={{ width: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: '24px' }}>
-            <div style={{ position: 'relative', height: '350px', width: '1000px', margin: '0 auto', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', marginBottom: '40px' }}>
+          <div style={{ width: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: '16px' }}>
+            <div style={{ position: 'relative', height: '260px', width: '1000px', margin: '0 auto', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', marginBottom: '24px' }}>
               
               {/* SVG Curved Arch Line linking the nodes */}
-              <svg style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: '1000px', height: '340px', overflow: 'visible', pointerEvents: 'none' }}>
+              <svg style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: '1000px', height: '250px', overflow: 'visible', pointerEvents: 'none' }}>
                 {/* Base slate curve */}
                 <path
-                  d="M 40 280 Q 500 40 960 280"
+                  d="M 40 180 Q 500 20 960 180"
                   fill="none"
                   stroke="#e2e8f0"
                   strokeWidth="5"
@@ -227,7 +235,7 @@ export default function ProcessRoadmap({ onOpenModal }) {
                 />
                 {/* Animated glowing progress curve up to active step */}
                 <path
-                  d="M 40 280 Q 500 40 960 280"
+                  d="M 40 180 Q 500 20 960 180"
                   fill="none"
                   stroke="#0066ff"
                   strokeWidth="6"
@@ -238,7 +246,7 @@ export default function ProcessRoadmap({ onOpenModal }) {
               </svg>
 
               {/* Nodes positioned precisely along the curve with staggered cards for ZERO text overlap */}
-              <div style={{ position: 'absolute', top: 0, left: '50%', width: '1000px', height: '340px', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
+              <div style={{ position: 'absolute', top: 0, left: '50%', width: '1000px', height: '250px', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
                 {STEPS.map((step, idx) => {
                   const pos = getNodePosition(idx);
                   const isActive = idx === activeStep;
@@ -249,7 +257,7 @@ export default function ProcessRoadmap({ onOpenModal }) {
                     <div
                       key={idx}
                       onClick={() => {
-                        setActiveStep(idx);
+                        handleUserInteraction(idx);
                       }}
                       style={{
                         position: 'absolute',
@@ -269,7 +277,7 @@ export default function ProcessRoadmap({ onOpenModal }) {
                       <div
                         style={{
                           position: 'absolute',
-                          top: isTopRow ? '-48px' : '72px',
+                          top: isTopRow ? '-44px' : '56px',
                           left: '50%',
                           transform: 'translateX(-50%)',
                           whiteSpace: 'nowrap',
@@ -307,8 +315,8 @@ export default function ProcessRoadmap({ onOpenModal }) {
                       {/* Round Circle Node directly right at center of the curve point */}
                       <div
                         style={{
-                          width: isActive ? '66px' : '56px',
-                          height: isActive ? '66px' : '56px',
+                          width: isActive ? '52px' : '44px',
+                          height: isActive ? '52px' : '44px',
                           borderRadius: '50%',
                           background: isActive 
                             ? '#0066ff' 
@@ -329,7 +337,7 @@ export default function ProcessRoadmap({ onOpenModal }) {
                           alignItems: 'center',
                           justifyContent: 'center',
                           color: isActive || isPassed ? '#ffffff' : '#475569',
-                          fontSize: isActive ? '1.35rem' : '1.1rem',
+                          fontSize: isActive ? '1.15rem' : '0.95rem',
                           fontWeight: '800',
                           fontFamily: 'Outfit, sans-serif',
                           transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)'
@@ -377,7 +385,7 @@ export default function ProcessRoadmap({ onOpenModal }) {
                 return (
                   <button
                     key={idx}
-                    onClick={() => setActiveStep(idx)}
+                    onClick={() => handleUserInteraction(idx)}
                     style={{
                       width: isActive ? '36px' : '30px',
                       height: isActive ? '36px' : '30px',
@@ -411,7 +419,7 @@ export default function ProcessRoadmap({ onOpenModal }) {
                 return (
                   <button
                     key={idx}
-                    onClick={() => setActiveStep(idx)}
+                    onClick={() => handleUserInteraction(idx)}
                     style={{
                       padding: '8px 16px',
                       borderRadius: '999px',
@@ -439,53 +447,53 @@ export default function ProcessRoadmap({ onOpenModal }) {
         {/* CENTRAL ANIMATED STEP DETAIL PANEL (High-Trust Navy ApexVisa Card) */}
         <div style={{ maxWidth: '780px', margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 30 }}>
           
-          <div style={{ padding: isMobile ? '28px 20px' : '46px 52px', borderRadius: isMobile ? '24px' : '32px', background: '#0f172a', color: '#ffffff', boxShadow: '0 25px 50px rgba(15, 23, 42, 0.15)', border: '1px solid #1e293b', transition: 'all 0.4s ease' }}>
+          <div style={{ padding: isMobile ? '20px 16px' : '28px 36px', borderRadius: isMobile ? '16px' : '24px', background: '#0f172a', color: '#ffffff', boxShadow: '0 25px 50px rgba(15, 23, 42, 0.15)', border: '1px solid #1e293b', transition: 'all 0.4s ease' }}>
             
             {/* Animated Icon & Badge */}
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', marginBottom: '20px' }}>
-              <div style={{ width: isMobile ? '64px' : '74px', height: isMobile ? '64px' : '74px', borderRadius: '22px', background: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 20px rgba(0,0,0,0.3)' }}>
-                {current.icon}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+              <div style={{ width: isMobile ? '52px' : '60px', height: isMobile ? '52px' : '60px', borderRadius: '16px', background: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 20px rgba(0,0,0,0.3)' }}>
+                {React.cloneElement(current.icon, { size: isMobile ? 24 : 28 })}
               </div>
-
-              <span style={{ background: '#0066ff', color: '#ffffff', padding: '6px 18px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+ 
+              <span style={{ background: '#0066ff', color: '#ffffff', padding: '4px 14px', borderRadius: '999px', fontSize: '0.7rem', fontWeight: '800', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                 STEP {current.num} OF 7 • {current.tag}
               </span>
             </div>
-
+ 
             {/* Title */}
-            <h3 style={{ fontSize: isMobile ? '1.75rem' : '2.2rem', fontWeight: '800', color: '#ffffff', marginBottom: '8px', fontFamily: 'Outfit, sans-serif', lineHeight: '1.25' }}>
+            <h3 style={{ fontSize: isMobile ? '1.4rem' : '1.8rem', fontWeight: '800', color: '#ffffff', marginBottom: '6px', fontFamily: 'Outfit, sans-serif', lineHeight: '1.25' }}>
               {current.title}
             </h3>
-
-            <div style={{ fontSize: isMobile ? '0.98rem' : '1.05rem', fontWeight: '700', color: '#60a5fa', marginBottom: '18px' }}>
+ 
+            <div style={{ fontSize: isMobile ? '0.85rem' : '0.95rem', fontWeight: '700', color: '#60a5fa', marginBottom: '12px' }}>
               {current.subtitle}
             </div>
-
+ 
             {/* Description */}
-            <p style={{ color: '#cbd5e1', fontSize: isMobile ? '0.98rem' : '1.08rem', lineHeight: '1.65', maxWidth: '620px', margin: '0 auto 32px' }}>
+            <p style={{ color: '#cbd5e1', fontSize: isMobile ? '0.85rem' : '0.95rem', lineHeight: '1.5', maxWidth: '620px', margin: '0 auto 20px' }}>
               {current.desc}
             </p>
-
+ 
             {/* Action CTA Button */}
             <div style={{ display: 'flex', justifyContent: 'center' }}>
               <button
                 onClick={() => onOpenModal(`Start Step ${current.num}: ${current.title}`)}
-                style={{ width: isMobile ? '100%' : 'auto', justifyContent: 'center', padding: isMobile ? '16px 24px' : '16px 38px', fontSize: isMobile ? '1rem' : '1.05rem', background: '#0066ff', color: '#ffffff', fontWeight: '800', borderRadius: '999px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', boxShadow: '0 10px 25px rgba(0, 102, 255, 0.35)', transition: 'transform 0.2s' }}
+                style={{ width: isMobile ? '100%' : 'auto', justifyContent: 'center', padding: isMobile ? '12px 20px' : '12px 28px', fontSize: isMobile ? '0.9rem' : '0.95rem', background: '#0066ff', color: '#ffffff', fontWeight: '800', borderRadius: '999px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 10px 25px rgba(0, 102, 255, 0.35)', transition: 'transform 0.2s' }}
                 onMouseOver={e => e.currentTarget.style.transform = 'translateY(-2px)'}
                 onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}
               >
                 <span>Begin Step {current.num} Consultation</span>
-                <ArrowRight size={18} />
+                <ArrowRight size={16} />
               </button>
             </div>
-
+ 
           </div>
 
           {/* Navigation Controls underneath */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginTop: '24px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginTop: '16px' }}>
             <button
               onClick={() => {
-                setActiveStep((prev) => (prev - 1 + STEPS.length) % STEPS.length);
+                handleUserInteraction((activeStep - 1 + STEPS.length) % STEPS.length);
               }}
               style={{ flex: 1, background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0f172a', padding: '12px 18px', borderRadius: '999px', cursor: 'pointer', fontWeight: '700', fontSize: '0.88rem', transition: 'all 0.2s' }}
               onMouseOver={e => e.currentTarget.style.background = '#f1f5f9'}
@@ -500,7 +508,7 @@ export default function ProcessRoadmap({ onOpenModal }) {
 
             <button
               onClick={() => {
-                setActiveStep((prev) => (prev + 1) % STEPS.length);
+                handleUserInteraction((activeStep + 1) % STEPS.length);
               }}
               style={{ flex: 1, background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0f172a', padding: '12px 18px', borderRadius: '999px', cursor: 'pointer', fontWeight: '700', fontSize: '0.88rem', transition: 'all 0.2s' }}
               onMouseOver={e => e.currentTarget.style.background = '#f1f5f9'}

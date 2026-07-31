@@ -1,11 +1,37 @@
 import React, { useState, useEffect } from 'react';
-import { Globe, Phone, Mail, Clock, ArrowRight, Menu, X, Sparkles, ShieldCheck } from 'lucide-react';
+import { Globe, Phone, Mail, Clock, ArrowRight, Menu, X, Sparkles, ShieldCheck, ChevronDown, MapPin } from 'lucide-react';
 
-export default function Navbar({ onOpenModal }) {
+export default function Navbar({ onOpenModal, currentView, setCurrentView }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredLink, setHoveredLink] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [countriesDropdownOpen, setCountriesDropdownOpen] = useState(false);
+
+  const handleNavigate = (e, targetId) => {
+    e.preventDefault();
+    if (setCurrentView) {
+      setCurrentView({ type: 'home' });
+    }
+    setTimeout(() => {
+      if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }, 100);
+  };
+
+  const COUNTRIES = [
+    { id: 'USA', name: 'USA', desc: 'Top tech & business' },
+    { id: 'Canada', name: 'Canada', desc: 'PR & PGWP friendly' },
+    { id: 'Australia', name: 'Australia', desc: 'High living standards' },
+    { id: 'UK', name: 'UK', desc: 'Intensive 1-yr Masters' },
+    { id: 'Germany', name: 'Germany', desc: 'Zero tuition options' },
+  ];
 
   useEffect(() => {
     const checkMobile = () => {
@@ -28,7 +54,7 @@ export default function Navbar({ onOpenModal }) {
   return (
     <header 
       style={{ 
-        position: 'sticky', 
+        position: 'fixed', 
         top: 0, 
         zIndex: 1000, 
         width: '100%', 
@@ -112,7 +138,10 @@ export default function Navbar({ onOpenModal }) {
             {/* Brand Logo (Sleek and compact so it leaves ample space) */}
             <div 
               style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '8px' : '10px', cursor: 'pointer', flexShrink: 0 }} 
-              onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}
+              onClick={() => {
+                setCurrentView({ type: 'home' });
+                window.scrollTo({top: 0, behavior: 'smooth'});
+              }}
             >
               <div 
                 style={{ 
@@ -145,40 +174,124 @@ export default function Navbar({ onOpenModal }) {
               </div>
             </div>
 
-            {/* Desktop Navigation Links (Tighter 6px 11px padding & 0.85rem font to ensure zero cutoff) */}
+            {/* Desktop Navigation Links */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }} className="desktop-links">
               {[
-                { label: 'Home', href: '#', isScrollTop: true },
-                { label: 'About Us', href: '#about' },
-                { label: 'Visa Services', href: '#services' },
-                { label: 'Countries', href: '#destinations' },
-              ].map((item, idx) => (
-                <a 
-                  key={idx}
-                  href={item.href} 
-                  onClick={item.isScrollTop ? () => window.scrollTo({top: 0, behavior: 'smooth'}) : undefined} 
-                  onMouseEnter={() => setHoveredLink(idx)}
-                  onMouseLeave={() => setHoveredLink(null)}
-                  style={{ 
-                    color: hoveredLink === idx ? '#0066ff' : '#1e293b', 
-                    background: hoveredLink === idx ? 'rgba(0, 102, 255, 0.07)' : 'transparent',
-                    textDecoration: 'none', 
+                { label: 'Home', targetId: 'home' },
+                { label: 'About Us', targetId: 'about' },
+                { label: 'Visa Services', targetId: 'services' }
+              ].map((item, idx) => {
+                return (
+                  <a 
+                    key={idx}
+                    href={`#${item.targetId}`} 
+                    onClick={(e) => handleNavigate(e, item.targetId)}
+                    onMouseEnter={() => setHoveredLink(idx)}
+                    onMouseLeave={() => setHoveredLink(null)}
+                    style={{ 
+                      color: hoveredLink === idx ? '#0066ff' : '#1e293b', 
+                      background: hoveredLink === idx ? 'rgba(0, 102, 255, 0.07)' : 'transparent',
+                      textDecoration: 'none', 
+                      fontWeight: '600', 
+                      fontSize: '0.85rem', 
+                      whiteSpace: 'nowrap', 
+                      transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)', 
+                      padding: '6px 11px',
+                      borderRadius: '999px',
+                      position: 'relative'
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+
+              {/* Countries Dropdown */}
+              <div 
+                style={{ position: 'relative' }}
+                onMouseEnter={() => { setHoveredLink('countries'); setCountriesDropdownOpen(true); }}
+                onMouseLeave={() => { setHoveredLink(null); setCountriesDropdownOpen(false); }}
+              >
+                <div 
+                  style={{
+                    color: hoveredLink === 'countries' || currentView?.type === 'country' ? '#0066ff' : '#1e293b', 
+                    background: hoveredLink === 'countries' || currentView?.type === 'country' ? 'rgba(0, 102, 255, 0.07)' : 'transparent',
                     fontWeight: '600', 
                     fontSize: '0.85rem', 
                     whiteSpace: 'nowrap', 
                     transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)', 
                     padding: '6px 11px',
                     borderRadius: '999px',
-                    position: 'relative'
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    cursor: 'pointer'
                   }}
                 >
-                  {item.label}
-                </a>
-              ))}
+                  Countries
+                  <ChevronDown size={14} style={{ transform: countriesDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease' }} />
+                </div>
+
+                {/* Dropdown Menu Wrapper (Bridge) */}
+                {countriesDropdownOpen && (
+                  <div style={{
+                    position: 'absolute',
+                    top: '100%',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    paddingTop: '8px',
+                    zIndex: 50
+                  }}>
+                    <div style={{
+                      background: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '16px',
+                      boxShadow: '0 20px 40px rgba(15, 23, 42, 0.1)',
+                      width: '240px',
+                      padding: '12px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '4px',
+                      animation: 'fadeInUp 0.2s ease forwards'
+                    }}>
+                      {COUNTRIES.map(c => (
+                        <div 
+                          key={c.id}
+                          onClick={() => {
+                            setCurrentView({ type: 'country', id: c.id });
+                            setCountriesDropdownOpen(false);
+                          }}
+                          style={{
+                            padding: '10px 12px',
+                            borderRadius: '10px',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '12px',
+                            background: currentView?.id === c.id ? '#f0f7ff' : 'transparent',
+                            transition: 'background 0.2s ease'
+                          }}
+                          onMouseOver={e => e.currentTarget.style.background = '#f8fafc'}
+                          onMouseOut={e => e.currentTarget.style.background = currentView?.id === c.id ? '#f0f7ff' : 'transparent'}
+                        >
+                          <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0066ff' }}>
+                            <MapPin size={16} />
+                          </div>
+                          <div>
+                            <div style={{ fontSize: '0.9rem', fontWeight: '700', color: '#0f172a' }}>{c.name}</div>
+                            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{c.desc}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
 
               {/* Student Journey (Compact Feature Chip) */}
               <a 
                 href="#roadmap" 
+                onClick={(e) => handleNavigate(e, 'roadmap')}
                 style={{ 
                   color: '#0066ff', 
                   textDecoration: 'none', 
@@ -214,32 +327,34 @@ export default function Navbar({ onOpenModal }) {
               </a>
 
               {[
-                { label: 'Success Stories', href: '#faq-testimonials' },
-                { label: 'Contact Us', href: '#contact' }
+                { label: 'Success Stories', targetId: 'faq-testimonials' },
+                { label: 'Contact Us', targetId: 'contact' }
               ].map((item, idx) => {
                 const realIdx = idx + 10;
                 return (
                   <a 
                     key={realIdx}
-                    href={item.href} 
+                    href={`#${item.targetId}`} 
+                    onClick={(e) => handleNavigate(e, item.targetId)}
                     onMouseEnter={() => setHoveredLink(realIdx)}
                     onMouseLeave={() => setHoveredLink(null)}
-                    style={{ 
-                      color: hoveredLink === realIdx ? '#0066ff' : '#1e293b', 
-                      background: hoveredLink === realIdx ? 'rgba(0, 102, 255, 0.07)' : 'transparent',
-                      textDecoration: 'none', 
-                      fontWeight: '600', 
-                      fontSize: '0.85rem', 
-                      whiteSpace: 'nowrap', 
-                      transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)', 
-                      padding: '6px 11px',
-                      borderRadius: '999px'
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                );
-              })}
+                      style={{ 
+                        color: hoveredLink === realIdx ? '#0066ff' : '#1e293b', 
+                        background: hoveredLink === realIdx ? 'rgba(0, 102, 255, 0.07)' : 'transparent',
+                        textDecoration: 'none', 
+                        fontWeight: '600', 
+                        fontSize: '0.85rem', 
+                        whiteSpace: 'nowrap', 
+                        transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)', 
+                        padding: '6px 11px',
+                        borderRadius: '999px'
+                      }}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })
+              }
             </div>
 
             {/* CTA Button & Mobile Hamburger (Sleek, compact padding so it fits completely within bounds) */}
@@ -316,27 +431,47 @@ export default function Navbar({ onOpenModal }) {
                 gap: '6px'
               }}
             >
-              {[
-                { label: 'Home', href: '#', isScrollTop: true },
-                { label: 'About Us', href: '#about' },
-                { label: 'Visa Services', href: '#services' },
-                { label: 'Countries', href: '#destinations' },
-              ].map((item, idx) => (
-                <a 
-                  key={idx}
-                  href={item.href} 
-                  onClick={() => { if(item.isScrollTop) window.scrollTo({top: 0, behavior: 'smooth'}); setMobileMenuOpen(false); }} 
-                  style={{ color: '#0f172a', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem', padding: '9px 14px', borderRadius: '10px', transition: 'background 0.2s' }}
-                  onMouseOver={e => e.currentTarget.style.background = '#f8fafc'}
-                  onMouseOut={e => e.currentTarget.style.background = 'transparent'}
-                >
-                  {item.label}
-                </a>
-              ))}
+              <a 
+                href="#" 
+                onClick={(e) => { handleNavigate(e, 'home'); setMobileMenuOpen(false); }} 
+                style={{ color: '#0f172a', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem', padding: '9px 14px', borderRadius: '10px', transition: 'background 0.2s' }}
+                onMouseOver={e => e.currentTarget.style.background = '#f8fafc'}
+                onMouseOut={e => e.currentTarget.style.background = 'transparent'}
+              >
+                Home
+              </a>
+              
+              <a href="#about" onClick={(e) => { handleNavigate(e, 'about'); setMobileMenuOpen(false); }} style={{ color: '#0f172a', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem', padding: '9px 14px', borderRadius: '10px' }}>About Us</a>
+              <a href="#services" onClick={(e) => { handleNavigate(e, 'services'); setMobileMenuOpen(false); }} style={{ color: '#0f172a', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem', padding: '9px 14px', borderRadius: '10px' }}>Visa Services</a>
+
+              {/* Mobile Countries List */}
+              <div style={{ padding: '9px 14px' }}>
+                <div style={{ color: '#0066ff', fontWeight: '800', fontSize: '0.85rem', textTransform: 'uppercase', marginBottom: '8px' }}>Destinations</div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                  {COUNTRIES.map(c => (
+                    <div
+                      key={c.id}
+                      onClick={() => { setCurrentView({ type: 'country', id: c.id }); setMobileMenuOpen(false); }}
+                      style={{
+                        background: currentView?.id === c.id ? '#0066ff' : '#f8fafc',
+                        color: currentView?.id === c.id ? '#ffffff' : '#0f172a',
+                        padding: '10px',
+                        borderRadius: '10px',
+                        fontSize: '0.9rem',
+                        fontWeight: '700',
+                        cursor: 'pointer',
+                        textAlign: 'center'
+                      }}
+                    >
+                      {c.name}
+                    </div>
+                  ))}
+                </div>
+              </div>
 
               <a 
                 href="#roadmap" 
-                onClick={() => setMobileMenuOpen(false)} 
+                onClick={(e) => { handleNavigate(e, 'roadmap'); setMobileMenuOpen(false); }} 
                 style={{ color: '#0066ff', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem', padding: '9px 14px', borderRadius: '10px', background: '#eff6ff', display: 'flex', alignItems: 'center', gap: '8px' }}
               >
                 <Sparkles size={16} />
@@ -344,18 +479,18 @@ export default function Navbar({ onOpenModal }) {
               </a>
 
               {[
-                { label: 'Success Stories', href: '#faq-testimonials' },
-                { label: 'Contact Us', href: '#contact' }
+                { label: 'Success Stories', targetId: 'faq-testimonials' },
+                { label: 'Contact Us', targetId: 'contact' }
               ].map((item, idx) => (
                 <a 
                   key={idx}
-                  href={item.href} 
-                  onClick={() => setMobileMenuOpen(false)} 
+                  href={`#${item.targetId}`} 
+                  onClick={(e) => { handleNavigate(e, item.targetId); setMobileMenuOpen(false); }} 
                   style={{ color: '#475569', textDecoration: 'none', fontWeight: '600', fontSize: '0.95rem', padding: '9px 14px', borderRadius: '10px', transition: 'background 0.2s' }}
-                  onMouseOver={e => e.currentTarget.style.background = '#f8fafc'}
-                  onMouseOut={e => e.currentTarget.style.background = 'transparent'}
-                >
-                  {item.label}
+                    onMouseOver={e => e.currentTarget.style.background = '#f8fafc'}
+                    onMouseOut={e => e.currentTarget.style.background = 'transparent'}
+                  >
+                    {item.label}
                 </a>
               ))}
 

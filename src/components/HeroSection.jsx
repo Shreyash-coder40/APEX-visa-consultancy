@@ -2,6 +2,17 @@ import React from 'react';
 import { ArrowUpRight, ShieldCheck, CheckCircle2, Star, Globe, Award, FileCheck } from 'lucide-react';
 
 export default function HeroSection({ onOpenModal }) {
+  const [windowWidth, setWindowWidth] = React.useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
+
+  React.useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const isMobile = windowWidth <= 768;
+  const isTablet = windowWidth <= 1024 && windowWidth > 768;
+
   // Generate high-density 3D Dotted Sphere / World Map grid exact to reference background
   const globeDots = React.useMemo(() => {
     const dots = [];
@@ -43,15 +54,15 @@ export default function HeroSection({ onOpenModal }) {
   return (
     <section style={{ 
       background: 'linear-gradient(180deg, #f0f7ff 0%, #e8f3ff 50%, #f0f7ff 100%)', 
-      paddingTop: '160px', 
-      paddingBottom: '100px', 
+      paddingTop: isMobile ? '80px' : (isTablet ? '100px' : '110px'), 
+      paddingBottom: isMobile ? '30px' : '50px', 
       position: 'relative', 
       overflow: 'hidden',
       color: '#0f172a' 
     }}>
       
       {/* Exact Ditto Copy: High-Fidelity Dotted Wireframe Globe & Orbital Background stretching across top-right and hero area */}
-      <div style={{ position: 'absolute', top: '-10%', right: '-12%', width: '1250px', height: '1250px', pointerEvents: 'none', zIndex: 1 }}>
+      <div style={{ position: 'absolute', top: isMobile ? '-5%' : '-10%', right: isMobile ? '-30%' : '-12%', width: isMobile ? '800px' : '1250px', height: isMobile ? '800px' : '1250px', pointerEvents: 'none', zIndex: 1, opacity: isMobile ? 0.3 : 1 }}>
         <svg viewBox="0 0 900 900" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', height: '100%' }}>
           
           {/* Soft ambient aura behind globe */}
@@ -93,44 +104,46 @@ export default function HeroSection({ onOpenModal }) {
         </svg>
       </div>
 
-      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '0 16px' : '0 24px', position: 'relative', zIndex: 2 }}>
         
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'center', marginBottom: '70px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: isMobile ? '30px' : (isTablet ? '40px' : '50px'), alignItems: 'center', marginBottom: isMobile ? '24px' : '40px', textAlign: isMobile ? 'center' : 'left' }}>
           
           {/* Left Hero Content exact ditto copy */}
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#e0f2fe', color: '#0369a1', padding: '8px 18px', borderRadius: '999px', fontWeight: '700', fontSize: '0.88rem', marginBottom: '24px', border: '1px solid #bae6fd' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#e0f2fe', color: '#0369a1', padding: '8px 18px', borderRadius: '999px', fontWeight: '700', fontSize: isMobile ? '0.8rem' : '0.88rem', marginBottom: '16px', border: '1px solid #bae6fd' }}>
               <ShieldCheck size={18} color="#0284c7" />
-              <span>Trusted Immigration & Visa Consultants</span>
+              <span>Apex Visa House - Overseas Education & Immigration Services</span>
             </div>
 
-            <h1 style={{ fontSize: '3.6rem', fontWeight: '800', lineHeight: '1.18', color: '#0f172a', marginBottom: '24px', fontFamily: 'Outfit, sans-serif' }}>
-              Visa Solutions That Turn Your Global Dreams Into Reality
+            <h1 style={{ fontSize: isMobile ? '2.2rem' : (isTablet ? '2.6rem' : '3.0rem'), fontWeight: '800', lineHeight: '1.18', color: '#0f172a', marginBottom: '16px', fontFamily: 'Outfit, sans-serif' }}>
+              Empowering dreams through world-class education consulting for over a decade
             </h1>
 
-            <p style={{ fontSize: '1.2rem', color: '#475569', lineHeight: '1.65', marginBottom: '36px', maxWidth: '560px' }}>
+            <p style={{ fontSize: isMobile ? '1.05rem' : '1.15rem', color: '#475569', lineHeight: '1.6', marginBottom: isMobile ? '20px' : '24px', maxWidth: isMobile ? '100%' : '560px', marginInline: isMobile ? 'auto' : '0' }}>
               Helping individuals, families, students, and professionals navigate complex immigration processes with absolute confidence.
             </p>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '12px' : '18px', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-start' }}>
               <button 
                 onClick={() => onOpenModal('Free Eligibility Assessment')}
                 style={{ 
                   background: '#0066ff', 
                   color: '#fff', 
                   border: 'none', 
-                  padding: '16px 32px', 
+                  padding: isMobile ? '14px 24px' : '16px 32px', 
                   borderRadius: '999px', 
                   fontWeight: '700', 
-                  fontSize: '1.05rem', 
+                  fontSize: isMobile ? '0.95rem' : '1.05rem', 
                   display: 'flex', 
                   alignItems: 'center', 
                   gap: '10px', 
                   cursor: 'pointer',
                   boxShadow: '0 10px 25px rgba(0, 102, 255, 0.3)',
-                  transition: 'transform 0.2s'
+                  transition: 'transform 0.2s',
+                  width: isMobile ? '100%' : 'auto',
+                  justifyContent: 'center'
                 }}
-                onMouseOver={e => e.currentTarget.style.transform = 'translateY(-2px)'}
-                onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}
+                onMouseOver={e => !isMobile && (e.currentTarget.style.transform = 'translateY(-2px)')}
+                onMouseOut={e => !isMobile && (e.currentTarget.style.transform = 'translateY(0)')}
               >
                 <span>Free Eligibility Assessment</span>
                 <ArrowUpRight size={20} />
@@ -142,15 +155,17 @@ export default function HeroSection({ onOpenModal }) {
                   background: '#ffffff', 
                   color: '#0f172a', 
                   border: '2px solid #cbd5e1', 
-                  padding: '16px 32px', 
+                  padding: isMobile ? '14px 24px' : '16px 32px', 
                   borderRadius: '999px', 
                   fontWeight: '700', 
-                  fontSize: '1.05rem', 
+                  fontSize: isMobile ? '0.95rem' : '1.05rem', 
                   display: 'flex', 
                   alignItems: 'center', 
                   gap: '10px', 
                   cursor: 'pointer',
-                  transition: 'all 0.2s'
+                  transition: 'all 0.2s',
+                  width: isMobile ? '100%' : 'auto',
+                  justifyContent: 'center'
                 }}
                 onMouseOver={e => { e.currentTarget.style.borderColor = '#0066ff'; e.currentTarget.style.color = '#0066ff'; }}
                 onMouseOut={e => { e.currentTarget.style.borderColor = '#cbd5e1'; e.currentTarget.style.color = '#0f172a'; }}
@@ -162,12 +177,12 @@ export default function HeroSection({ onOpenModal }) {
           </div>
 
           {/* Right Hero Image: International Student / Study Abroad exact as requested */}
-          <div style={{ position: 'relative' }}>
-            <div style={{ position: 'relative', borderRadius: '32px', overflow: 'hidden', boxShadow: '0 25px 50px rgba(0, 0, 0, 0.15)', border: '8px solid #ffffff' }}>
+          <div style={{ position: 'relative', marginTop: isMobile ? '10px' : '0' }}>
+            <div style={{ position: 'relative', borderRadius: isMobile ? '20px' : '32px', overflow: 'hidden', boxShadow: '0 25px 50px rgba(0, 0, 0, 0.15)', border: isMobile ? '4px solid #ffffff' : '8px solid #ffffff' }}>
               <img 
                 src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80" 
                 alt="International student celebrating global university admission and study visa success" 
-                style={{ width: '100%', height: '480px', objectFit: 'cover', display: 'block' }}
+                style={{ width: '100%', height: isMobile ? '260px' : (isTablet ? '320px' : '400px'), objectFit: 'cover', display: 'block' }}
               />
             </div>
           </div>
@@ -175,10 +190,10 @@ export default function HeroSection({ onOpenModal }) {
         </div>
 
         {/* FLOATING STAT CARDS & METRICS (Exact Ditto Copy of Reference Image) */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '24px', marginTop: '30px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginTop: '20px' }}>
           
           {/* Card 1: Global Destinations Flags */}
-          <div style={{ background: '#ffffff', padding: '24px', borderRadius: '24px', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)', border: '1px solid #f1f5f9' }}>
+          <div style={{ background: '#ffffff', padding: '20px', borderRadius: '24px', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)', border: '1px solid #f1f5f9' }}>
             <div style={{ fontSize: '0.92rem', fontWeight: '800', color: '#0f172a', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Globe size={18} color="#0066ff" />
               <span>Global Destinations</span>
@@ -208,39 +223,39 @@ export default function HeroSection({ onOpenModal }) {
           </div>
 
           {/* Card 2: 24K+ Applications Processed */}
-          <div style={{ background: '#ffffff', padding: '24px', borderRadius: '24px', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)', border: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '20px' }}>
+          <div style={{ background: '#ffffff', padding: '20px', borderRadius: '24px', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)', border: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '20px' }}>
             <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0066ff', flexShrink: 0 }}>
               <FileCheck size={32} />
             </div>
             <div>
-              <div style={{ fontSize: '2.2rem', fontWeight: '800', color: '#0f172a', lineHeight: '1', fontFamily: 'Outfit, sans-serif' }}>24K+</div>
-              <div style={{ fontSize: '0.88rem', fontWeight: '600', color: '#64748b', marginTop: '6px' }}>Applications Processed</div>
+              <div style={{ fontSize: '2.2rem', fontWeight: '800', color: '#0f172a', lineHeight: '1', fontFamily: 'Outfit, sans-serif' }}>10,000+</div>
+              <div style={{ fontSize: '0.88rem', fontWeight: '600', color: '#64748b', marginTop: '6px' }}>Students Placed</div>
             </div>
           </div>
 
           {/* Card 3: Visa Approved */}
-          <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '24px', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)', border: '1px solid #f1f5f9', position: 'relative', overflow: 'hidden' }}>
+          <div style={{ background: '#ffffff', padding: '20px', borderRadius: '24px', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)', border: '1px solid #f1f5f9', position: 'relative', overflow: 'hidden' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#0066ff', color: '#fff', padding: '4px 12px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: '800', marginBottom: '10px' }}>
-              <CheckCircle2 size={12} />
-              <span>Visa Approved</span>
+              <Globe size={12} />
+              <span>Global Reach</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <span style={{ fontSize: '1.8rem' }}>🇨🇦</span>
+              <span style={{ fontSize: '1.8rem' }}>🌍</span>
               <div>
-                <div style={{ fontSize: '1.05rem', fontWeight: '800', color: '#0f172a' }}>Work Permit Visa Canada</div>
-                <div style={{ fontSize: '0.78rem', fontWeight: '600', color: '#64748b' }}>Approved: June 2026</div>
+                <div style={{ fontSize: '1.4rem', fontWeight: '800', color: '#0f172a' }}>50+</div>
+                <div style={{ fontSize: '0.78rem', fontWeight: '600', color: '#64748b' }}>Countries Served</div>
               </div>
             </div>
           </div>
 
           {/* Card 4: 98% Client Satisfaction Rate */}
-          <div style={{ background: '#ffffff', padding: '24px', borderRadius: '24px', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)', border: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '20px' }}>
+          <div style={{ background: '#ffffff', padding: '20px', borderRadius: '24px', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)', border: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '20px' }}>
             <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: '#fef3c7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#d97706', flexShrink: 0 }}>
               <Star size={32} fill="#d97706" />
             </div>
             <div>
               <div style={{ fontSize: '2.2rem', fontWeight: '800', color: '#0f172a', lineHeight: '1', fontFamily: 'Outfit, sans-serif' }}>98%</div>
-              <div style={{ fontSize: '0.88rem', fontWeight: '600', color: '#64748b', marginTop: '6px' }}>Client Satisfaction Rate</div>
+              <div style={{ fontSize: '0.88rem', fontWeight: '600', color: '#64748b', marginTop: '6px' }}>Success Rate</div>
             </div>
           </div>
 

@@ -2,6 +2,17 @@ import React from 'react';
 import { BookOpen, CheckCircle, Award, Sparkles, ArrowRight, Laptop, Users } from 'lucide-react';
 
 export default function CoachingSection({ onOpenModal }) {
+  const [windowWidth, setWindowWidth] = React.useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
+
+  React.useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const isMobile = windowWidth <= 768;
+  const isTablet = windowWidth <= 1024 && windowWidth > 768;
+
   const COURSES = [
     {
       title: 'IELTS / PTE Masterclass',
@@ -30,7 +41,7 @@ export default function CoachingSection({ onOpenModal }) {
   ];
 
   return (
-    <section id="coaching" style={{ padding: '120px 0', position: 'relative', background: 'linear-gradient(180deg, #e0f2fe 0%, #bae6fd 50%, #e0f2fe 100%)', color: '#0f172a', overflow: 'hidden', borderTop: '1px solid #7dd3fc', borderBottom: '1px solid #7dd3fc' }}>
+    <section id="coaching" style={{ padding: isMobile ? '40px 0' : '60px 0', position: 'relative', background: 'linear-gradient(180deg, #e0f2fe 0%, #bae6fd 50%, #e0f2fe 100%)', color: '#0f172a', overflow: 'hidden', borderTop: '1px solid #7dd3fc', borderBottom: '1px solid #7dd3fc' }}>
       
       {/* Ambient Pure Sky Glow Orbs & Cloud-like Radial Highlights */}
       <div style={{ position: 'absolute', top: '10%', left: '12%', width: '550px', height: '550px', background: 'radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%)', filter: 'blur(50px)', pointerEvents: 'none' }} />
@@ -40,7 +51,7 @@ export default function CoachingSection({ onOpenModal }) {
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 10 }}>
         
         {/* Section Header with Pure Sky Blue Badge and High-Contrast Typography */}
-        <div style={{ textAlign: 'center', marginBottom: '65px' }}>
+        <div style={{ textAlign: 'center', marginBottom: isMobile ? '24px' : '40px' }}>
           <div style={{ 
             display: 'inline-block', 
             background: '#ffffff', 
@@ -51,22 +62,22 @@ export default function CoachingSection({ onOpenModal }) {
             fontSize: '0.82rem', 
             fontWeight: '800', 
             letterSpacing: '0.08em', 
-            marginBottom: '16px', 
+            marginBottom: '12px', 
             textTransform: 'uppercase',
             boxShadow: '0 4px 16px rgba(0, 102, 255, 0.15)'
           }}>
             • EXPERT TEST PREPARATION
           </div>
-          <h2 style={{ fontSize: '2.8rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif', lineHeight: '1.2' }}>
+          <h2 style={{ fontSize: isMobile ? '2rem' : '2.8rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif', lineHeight: '1.2' }}>
             IELTS, PTE, GRE & GMAT Coaching
           </h2>
-          <p style={{ maxWidth: '660px', margin: '14px auto 0', color: '#334155', fontSize: '1.1rem', lineHeight: '1.65', fontWeight: '500' }}>
+          <p style={{ maxWidth: '660px', margin: '14px auto 0', color: '#334155', fontSize: isMobile ? '1rem' : '1.1rem', lineHeight: '1.65', fontWeight: '500' }}>
             Achieve high scores on your first attempt. Our adaptive learning technology and experienced trainers ensure you meet the strict cutoff criteria of global universities.
           </p>
         </div>
 
         {/* Radiant Cloud/Glassmorphism Course Cards Grid in Pure Sky Blue */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '32px', alignItems: 'stretch' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: isMobile ? '20px' : '32px', alignItems: 'stretch' }}>
           {COURSES.map((course, idx) => (
             <div 
               key={idx} 
@@ -75,8 +86,8 @@ export default function CoachingSection({ onOpenModal }) {
                   ? 'rgba(255, 255, 255, 0.96)' 
                   : 'rgba(255, 255, 255, 0.88)',
                 color: '#0f172a',
-                padding: '40px',
-                borderRadius: '32px',
+                padding: isMobile ? '24px' : '32px',
+                borderRadius: '24px',
                 border: course.featured 
                   ? '2.5px solid #0066ff' 
                   : '1.5px solid #ffffff',
@@ -115,7 +126,7 @@ export default function CoachingSection({ onOpenModal }) {
                       color: course.featured ? '#ffffff' : '#0066ff', 
                       padding: '6px 14px', 
                       borderRadius: '999px', 
-                      fontSize: '0.78rem', 
+                      fontSize: '0.75rem', 
                       fontWeight: '800', 
                       textTransform: 'uppercase',
                       marginBottom: '10px',
@@ -124,28 +135,28 @@ export default function CoachingSection({ onOpenModal }) {
                     }}>
                       • {course.badge}
                     </span>
-                    <h3 style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>
+                    <h3 style={{ fontSize: isMobile ? '1.4rem' : '1.6rem', fontWeight: '800', color: '#0f172a', fontFamily: 'Outfit, sans-serif' }}>
                       {course.title}
                     </h3>
                   </div>
                   <div style={{ 
                     background: '#eff6ff', 
-                    padding: '8px 14px', 
-                    borderRadius: '14px', 
+                    padding: '8px 12px', 
+                    borderRadius: '12px', 
                     border: '1px solid #bfdbfe',
                     boxShadow: '0 4px 12px rgba(0, 102, 255, 0.06)'
                   }}>
-                    <span style={{ fontSize: '0.82rem', fontWeight: '800', color: '#0066ff' }}>
+                    <span style={{ fontSize: '0.75rem', fontWeight: '800', color: '#0066ff' }}>
                       {course.target}
                     </span>
                   </div>
                 </div>
 
-                <p style={{ color: '#475569', fontSize: '1.02rem', marginBottom: '28px', lineHeight: '1.65' }}>
+                <p style={{ color: '#475569', fontSize: isMobile ? '0.95rem' : '1rem', marginBottom: '24px', lineHeight: '1.5' }}>
                   {course.description}
                 </p>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '36px', borderTop: '1px solid #e2e8f0', paddingTop: '24px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '28px', borderTop: '1px solid #e2e8f0', paddingTop: '20px' }}>
                   {course.highlights.map((h, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                       <CheckCircle size={20} color="#0066ff" style={{ flexShrink: 0 }} />
@@ -164,11 +175,11 @@ export default function CoachingSection({ onOpenModal }) {
                 }}
                 style={{
                   width: '100%',
-                  padding: '18px',
-                  borderRadius: '16px',
+                  padding: isMobile ? '14px' : '16px',
+                  borderRadius: '14px',
                   background: course.featured ? '#0066ff' : '#0f172a',
                   color: '#ffffff',
-                  fontSize: '1.02rem',
+                  fontSize: '0.95rem',
                   fontWeight: '800',
                   border: 'none',
                   cursor: 'pointer',

@@ -1,7 +1,24 @@
 import React from 'react';
 import { Globe, Phone, Mail, MapPin, Clock, ArrowUpRight } from 'lucide-react';
 
-export default function Footer({ onOpenModal }) {
+export default function Footer({ onOpenModal, setCurrentView }) {
+  const handleNavigate = (e, targetId) => {
+    e.preventDefault();
+    if (setCurrentView) {
+      setCurrentView({ type: 'home' });
+    }
+    setTimeout(() => {
+      if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }, 100);
+  };
+
   return (
     <div style={{ background: '#0b1120', color: '#ffffff' }}>
       
@@ -80,12 +97,12 @@ export default function Footer({ onOpenModal }) {
             <div>
               <h4 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#fff', marginBottom: '22px', fontFamily: 'Outfit, sans-serif' }}>Quick Links</h4>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px', color: '#94a3b8', fontSize: '0.95rem' }}>
-                <li>• <a href="#" style={{ color: 'inherit', textDecoration: 'none' }}>Home</a></li>
-                <li>• <a href="#about" style={{ color: 'inherit', textDecoration: 'none' }}>About Us</a></li>
-                <li>• <a href="#services" style={{ color: 'inherit', textDecoration: 'none' }}>Our Services</a></li>
-                <li>• <a href="#roadmap" style={{ color: 'inherit', textDecoration: 'none' }}>Student Journey</a></li>
-                <li>• <a href="#faq-testimonials" style={{ color: 'inherit', textDecoration: 'none' }}>Success Stories</a></li>
-                <li>• <a href="#contact" style={{ color: 'inherit', textDecoration: 'none' }}>Contact Us</a></li>
+                <li>• <a href="#" onClick={(e) => handleNavigate(e, 'home')} style={{ color: 'inherit', textDecoration: 'none' }}>Home</a></li>
+                <li>• <a href="#about" onClick={(e) => handleNavigate(e, 'about')} style={{ color: 'inherit', textDecoration: 'none' }}>About Us</a></li>
+                <li>• <a href="#services" onClick={(e) => handleNavigate(e, 'services')} style={{ color: 'inherit', textDecoration: 'none' }}>Our Services</a></li>
+                <li>• <a href="#roadmap" onClick={(e) => handleNavigate(e, 'roadmap')} style={{ color: 'inherit', textDecoration: 'none' }}>Student Journey</a></li>
+                <li>• <a href="#faq-testimonials" onClick={(e) => handleNavigate(e, 'faq-testimonials')} style={{ color: 'inherit', textDecoration: 'none' }}>Success Stories</a></li>
+                <li>• <a href="#contact" onClick={(e) => handleNavigate(e, 'contact')} style={{ color: 'inherit', textDecoration: 'none' }}>Contact Us</a></li>
               </ul>
             </div>
 
@@ -93,12 +110,12 @@ export default function Footer({ onOpenModal }) {
             <div>
               <h4 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#fff', marginBottom: '22px', fontFamily: 'Outfit, sans-serif' }}>Visa Services</h4>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px', color: '#94a3b8', fontSize: '0.95rem' }}>
-                <li>• <a href="#services" style={{ color: 'inherit', textDecoration: 'none' }}>Study Visa Assistance</a></li>
-                <li>• <a href="#services" style={{ color: 'inherit', textDecoration: 'none' }}>Work Permit Visa</a></li>
-                <li>• <a href="#services" style={{ color: 'inherit', textDecoration: 'none' }}>Permanent Residency</a></li>
-                <li>• <a href="#services" style={{ color: 'inherit', textDecoration: 'none' }}>Family Sponsorship Services</a></li>
-                <li>• <a href="#services" style={{ color: 'inherit', textDecoration: 'none' }}>Business & Investor Visas</a></li>
-                <li>• <a href="#services" style={{ color: 'inherit', textDecoration: 'none' }}>Visitor & Tourist Visa</a></li>
+                <li>• <a href="#services" onClick={(e) => handleNavigate(e, 'services')} style={{ color: 'inherit', textDecoration: 'none' }}>Study Visa Assistance</a></li>
+                <li>• <a href="#services" onClick={(e) => handleNavigate(e, 'services')} style={{ color: 'inherit', textDecoration: 'none' }}>Work Permit Visa</a></li>
+                <li>• <a href="#services" onClick={(e) => handleNavigate(e, 'services')} style={{ color: 'inherit', textDecoration: 'none' }}>Permanent Residency</a></li>
+                <li>• <a href="#services" onClick={(e) => handleNavigate(e, 'services')} style={{ color: 'inherit', textDecoration: 'none' }}>Family Sponsorship Services</a></li>
+                <li>• <a href="#services" onClick={(e) => handleNavigate(e, 'services')} style={{ color: 'inherit', textDecoration: 'none' }}>Business & Investor Visas</a></li>
+                <li>• <a href="#services" onClick={(e) => handleNavigate(e, 'services')} style={{ color: 'inherit', textDecoration: 'none' }}>Visitor & Tourist Visa</a></li>
               </ul>
             </div>
 
@@ -106,12 +123,12 @@ export default function Footer({ onOpenModal }) {
             <div>
               <h4 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#fff', marginBottom: '22px', fontFamily: 'Outfit, sans-serif' }}>Popular Destinations</h4>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px', color: '#94a3b8', fontSize: '0.95rem' }}>
-                <li>• <a href="#destinations" style={{ color: 'inherit', textDecoration: 'none' }}>Canada Immigration</a></li>
-                <li>• <a href="#destinations" style={{ color: 'inherit', textDecoration: 'none' }}>Australia Migration</a></li>
-                <li>• <a href="#destinations" style={{ color: 'inherit', textDecoration: 'none' }}>Germany Opportunity Card</a></li>
-                <li>• <a href="#destinations" style={{ color: 'inherit', textDecoration: 'none' }}>United Kingdom Visa</a></li>
-                <li>• <a href="#destinations" style={{ color: 'inherit', textDecoration: 'none' }}>United States Programs</a></li>
-                <li>• <a href="#destinations" style={{ color: 'inherit', textDecoration: 'none' }}>New Zealand Residency</a></li>
+                <li>• <a href="#destinations" onClick={(e) => handleNavigate(e, 'destinations')} style={{ color: 'inherit', textDecoration: 'none' }}>Canada Immigration</a></li>
+                <li>• <a href="#destinations" onClick={(e) => handleNavigate(e, 'destinations')} style={{ color: 'inherit', textDecoration: 'none' }}>Australia Migration</a></li>
+                <li>• <a href="#destinations" onClick={(e) => handleNavigate(e, 'destinations')} style={{ color: 'inherit', textDecoration: 'none' }}>Germany Opportunity Card</a></li>
+                <li>• <a href="#destinations" onClick={(e) => handleNavigate(e, 'destinations')} style={{ color: 'inherit', textDecoration: 'none' }}>United Kingdom Visa</a></li>
+                <li>• <a href="#destinations" onClick={(e) => handleNavigate(e, 'destinations')} style={{ color: 'inherit', textDecoration: 'none' }}>United States Programs</a></li>
+                <li>• <a href="#destinations" onClick={(e) => handleNavigate(e, 'destinations')} style={{ color: 'inherit', textDecoration: 'none' }}>New Zealand Residency</a></li>
               </ul>
             </div>
 
@@ -124,7 +141,7 @@ export default function Footer({ onOpenModal }) {
                   <Phone size={18} color="#3b82f6" style={{ marginTop: '3px', flexShrink: 0 }} />
                   <div>
                     <div style={{ color: '#94a3b8', fontSize: '0.8rem' }}>Call Us On</div>
-                    <div style={{ fontWeight: '700', color: '#fff' }}>+1 (800) 456-7890</div>
+                    <div style={{ fontWeight: '700', color: '#fff' }}>090525 27952</div>
                   </div>
                 </div>
 
@@ -140,7 +157,7 @@ export default function Footer({ onOpenModal }) {
                   <MapPin size={18} color="#3b82f6" style={{ marginTop: '3px', flexShrink: 0 }} />
                   <div>
                     <div style={{ color: '#94a3b8', fontSize: '0.8rem' }}>Location</div>
-                    <div style={{ fontWeight: '700', color: '#fff' }}>25 Madison Avenue, New York, USA</div>
+                    <div style={{ fontWeight: '700', color: '#fff', maxWidth: '240px', lineHeight: '1.4' }}>Flat No. 202, 7-1-621, Sahara Apartment, Besides S.R. Nagar Metro Station, Sanjeeva Reddy Nagar, Hyderabad, Telangana - 500038</div>
                   </div>
                 </div>
 

@@ -129,7 +129,7 @@ export default function CountryCarousel({ onOpenModal }) {
   const currentCountry = COUNTRIES[activeIndex];
 
   return (
-    <section id="destinations" style={{ padding: '120px 0', background: '#0f172a', color: '#ffffff', position: 'relative', overflow: 'hidden' }}>
+    <section id="destinations" style={{ padding: isMobile ? '40px 0' : '60px 0', background: '#0f172a', color: '#ffffff', position: 'relative', overflow: 'hidden' }}>
       {/* Dynamic Cinematic Background Layer clearly visible with crisp definition */}
       <div 
         style={{
@@ -170,7 +170,7 @@ export default function CountryCarousel({ onOpenModal }) {
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 10 }}>
         
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: isMobile ? '36px' : '50px' }}>
+        <div style={{ textAlign: 'center', marginBottom: isMobile ? '24px' : '32px' }}>
           <div style={{ display: 'inline-block', background: 'rgba(0, 102, 255, 0.2)', color: '#60a5fa', border: '1px solid rgba(0, 102, 255, 0.4)', padding: '6px 18px', borderRadius: '999px', fontSize: '0.82rem', fontWeight: '800', letterSpacing: '0.08em', marginBottom: '16px', textTransform: 'uppercase' }}>
             • GLOBAL DESTINATION ENGINE
           </div>
@@ -183,7 +183,7 @@ export default function CountryCarousel({ onOpenModal }) {
         </div>
 
         {/* Carousel Controls Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginBottom: isMobile ? '20px' : '30px', flexWrap: 'wrap', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginBottom: isMobile ? '16px' : '20px', flexWrap: 'wrap', gap: '16px' }}>
           <div style={{ display: 'flex', gap: '12px' }}>
             <button 
               onClick={handlePrev}
@@ -233,7 +233,7 @@ export default function CountryCarousel({ onOpenModal }) {
           <div 
             className="carousel-track" 
             style={{ 
-              transform: `translateX(-${activeIndex * (isMobile ? 300 : 430)}px)` 
+              transform: `translateX(-${activeIndex * (isMobile ? 300 : 360)}px)` 
             }}
           >
             {COUNTRIES.map((country, idx) => {
@@ -245,7 +245,7 @@ export default function CountryCarousel({ onOpenModal }) {
                   onClick={() => {
                     setActiveIndex(idx);
                   }}
-                  style={{ width: isMobile ? '280px' : '400px', border: isActive ? '2px solid #0066ff' : '1px solid rgba(255,255,255,0.1)' }}
+                  style={{ width: isMobile ? '280px' : '340px', border: isActive ? '2px solid #0066ff' : '1px solid rgba(255,255,255,0.1)' }}
                 >
                   <img src={country.image} alt={country.name} className="country-bg" />
                   
@@ -256,7 +256,7 @@ export default function CountryCarousel({ onOpenModal }) {
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: isMobile ? '1.8rem' : '2.2rem', fontWeight: '800', color: '#fff', marginBottom: '6px', fontFamily: 'Outfit, sans-serif' }}>
+                    <h3 style={{ fontSize: isMobile ? '1.6rem' : '1.8rem', fontWeight: '800', color: '#fff', marginBottom: '6px', fontFamily: 'Outfit, sans-serif' }}>
                       {country.name}
                     </h3>
                     <p style={{ fontSize: isMobile ? '0.82rem' : '0.9rem', color: '#cbd5e1', marginBottom: isMobile ? '16px' : '20px', lineHeight: '1.4' }}>
@@ -287,40 +287,40 @@ export default function CountryCarousel({ onOpenModal }) {
 
         {/* Selected Country Deep-Dive Detail Panel with High Transparency & Crystal-Clear Text */}
         <div style={{ 
-          marginTop: isMobile ? '36px' : '50px', 
-          padding: isMobile ? '24px 16px' : '44px', 
-          borderRadius: isMobile ? '20px' : '28px', 
+          marginTop: isMobile ? '16px' : '24px', 
+          padding: isMobile ? '16px' : '24px', 
+          borderRadius: isMobile ? '16px' : '20px', 
           background: 'rgba(11, 17, 32, 0.38)', 
           backdropFilter: 'blur(16px)', 
           border: '1px solid rgba(255, 255, 255, 0.25)', 
           boxShadow: '0 25px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15)' 
         }}>
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(320px, 1fr))', gap: isMobile ? '28px' : '40px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: isMobile ? '16px' : '24px', alignItems: 'center' }}>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px', flexWrap: 'wrap' }}>
-                <span style={{ background: 'rgba(0, 102, 255, 0.35)', color: '#ffffff', padding: '5px 14px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: '800', border: '1px solid rgba(255,255,255,0.3)', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>FEATURED TRACK</span>
-                <span style={{ color: '#60a5fa', fontWeight: '800', fontSize: isMobile ? '1.05rem' : '1.2rem', textShadow: '0 2px 6px rgba(0,0,0,0.85)' }}>{currentCountry.name} Requirements</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px', flexWrap: 'wrap' }}>
+                <span style={{ background: 'rgba(0, 102, 255, 0.35)', color: '#ffffff', padding: '4px 10px', borderRadius: '999px', fontSize: '0.7rem', fontWeight: '800', border: '1px solid rgba(255,255,255,0.3)', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>FEATURED TRACK</span>
+                <span style={{ color: '#60a5fa', fontWeight: '800', fontSize: isMobile ? '0.95rem' : '1.05rem', textShadow: '0 2px 6px rgba(0,0,0,0.85)' }}>{currentCountry.name} Requirements</span>
               </div>
-              <h3 style={{ fontSize: isMobile ? '1.85rem' : '2.5rem', fontWeight: '800', marginBottom: '16px', color: '#ffffff', fontFamily: 'Outfit, sans-serif', textShadow: '0 2px 12px rgba(0, 0, 0, 0.9)' }}>
+              <h3 style={{ fontSize: isMobile ? '1.4rem' : '1.75rem', fontWeight: '800', marginBottom: '8px', color: '#ffffff', fontFamily: 'Outfit, sans-serif', textShadow: '0 2px 12px rgba(0, 0, 0, 0.9)' }}>
                 How We Manage Your {currentCountry.name} Journey
               </h3>
-              <p style={{ color: '#ffffff', marginBottom: '24px', fontSize: isMobile ? '0.96rem' : '1.08rem', lineHeight: '1.65', fontWeight: '500', textShadow: '0 1px 6px rgba(0, 0, 0, 0.85)' }}>
+              <p style={{ color: '#ffffff', marginBottom: '16px', fontSize: isMobile ? '0.85rem' : '0.95rem', lineHeight: '1.5', fontWeight: '500', textShadow: '0 1px 6px rgba(0, 0, 0, 0.85)' }}>
                 When you choose {currentCountry.name}, our system organizes every step—from your initial university application to final visa processing—into a clear, actionable path.
               </p>
-
-              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px', marginBottom: isMobile ? '24px' : '32px' }}>
+ 
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px', marginBottom: isMobile ? '16px' : '24px' }}>
                 {currentCountry.highlights.map((point, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: 'rgba(0, 0, 0, 0.35)', padding: '10px 14px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.12)' }}>
-                    <CheckCircle2 size={18} color="#38bdf8" style={{ flexShrink: 0, marginTop: '2px' }} />
-                    <span style={{ fontSize: isMobile ? '0.9rem' : '0.96rem', color: '#ffffff', fontWeight: '600', textShadow: '0 1px 4px rgba(0, 0, 0, 0.9)' }}>{point}</span>
+                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', background: 'rgba(0, 0, 0, 0.35)', padding: '8px 12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)' }}>
+                    <CheckCircle2 size={16} color="#38bdf8" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span style={{ fontSize: isMobile ? '0.8rem' : '0.88rem', color: '#ffffff', fontWeight: '600', textShadow: '0 1px 4px rgba(0, 0, 0, 0.9)' }}>{point}</span>
                   </div>
                 ))}
               </div>
-
+ 
               <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
                 <button 
                   onClick={() => onOpenModal(`${currentCountry.name} Application`)}
-                  style={{ width: isMobile ? '100%' : 'auto', justifyContent: 'center', padding: isMobile ? '14px 24px' : '16px 36px', fontSize: isMobile ? '0.95rem' : '1.05rem', background: '#0066ff', color: '#ffffff', fontWeight: '800', borderRadius: '999px', border: '1px solid rgba(255,255,255,0.3)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', boxShadow: '0 10px 28px rgba(0, 102, 255, 0.45)', transition: 'transform 0.2s', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}
+                  style={{ width: isMobile ? '100%' : 'auto', justifyContent: 'center', padding: isMobile ? '10px 20px' : '12px 28px', fontSize: isMobile ? '0.9rem' : '1rem', background: '#0066ff', color: '#ffffff', fontWeight: '800', borderRadius: '999px', border: '1px solid rgba(255,255,255,0.3)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', boxShadow: '0 10px 28px rgba(0, 102, 255, 0.45)', transition: 'transform 0.2s', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}
                   onMouseOver={e => e.currentTarget.style.transform = 'translateY(-2px)'}
                   onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}
                 >
@@ -331,31 +331,31 @@ export default function CountryCarousel({ onOpenModal }) {
             </div>
 
             {/* Right Column: Popular Courses & Simulated Checklist Card in Transparent Glassmorphism */}
-            <div style={{ background: 'rgba(15, 23, 42, 0.42)', backdropFilter: 'blur(12px)', padding: isMobile ? '20px 16px' : '28px', borderRadius: isMobile ? '16px' : '20px', border: '1px solid rgba(255, 255, 255, 0.22)', boxShadow: '0 15px 35px rgba(0,0,0,0.35)' }}>
-              <h4 style={{ fontSize: isMobile ? '1.1rem' : '1.25rem', fontWeight: '800', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px', color: '#ffffff', fontFamily: 'Outfit, sans-serif', textShadow: '0 2px 8px rgba(0, 0, 0, 0.85)' }}>
-                <GraduationCap size={22} color="#34d399" style={{ flexShrink: 0 }} />
+            <div style={{ background: 'rgba(15, 23, 42, 0.42)', backdropFilter: 'blur(12px)', padding: isMobile ? '16px' : '20px', borderRadius: isMobile ? '12px' : '16px', border: '1px solid rgba(255, 255, 255, 0.22)', boxShadow: '0 15px 35px rgba(0,0,0,0.35)' }}>
+              <h4 style={{ fontSize: isMobile ? '1rem' : '1.15rem', fontWeight: '800', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px', color: '#ffffff', fontFamily: 'Outfit, sans-serif', textShadow: '0 2px 8px rgba(0, 0, 0, 0.85)' }}>
+                <GraduationCap size={18} color="#34d399" style={{ flexShrink: 0 }} />
                 <span>Top Demand Programs in {currentCountry.name}</span>
               </h4>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '24px' }}>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '16px' }}>
                 {currentCountry.popularCourses.map((course, idx) => (
-                  <span key={idx} style={{ background: 'rgba(0, 0, 0, 0.45)', color: '#ffffff', padding: isMobile ? '6px 12px' : '8px 16px', borderRadius: '10px', fontSize: isMobile ? '0.84rem' : '0.92rem', fontWeight: '600', border: '1px solid rgba(255, 255, 255, 0.2)', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                  <span key={idx} style={{ background: 'rgba(0, 0, 0, 0.45)', color: '#ffffff', padding: isMobile ? '4px 8px' : '6px 12px', borderRadius: '8px', fontSize: isMobile ? '0.75rem' : '0.85rem', fontWeight: '600', border: '1px solid rgba(255, 255, 255, 0.2)', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
                     {course}
                   </span>
                 ))}
               </div>
-
-              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.18)', paddingTop: '20px' }}>
-                <div style={{ fontSize: '0.82rem', textTransform: 'uppercase', color: '#60a5fa', fontWeight: '800', letterSpacing: '0.08em', marginBottom: '10px', textShadow: '0 1px 4px rgba(0,0,0,0.85)' }}>
+ 
+              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.18)', paddingTop: '16px' }}>
+                <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#60a5fa', fontWeight: '800', letterSpacing: '0.08em', marginBottom: '8px', textShadow: '0 1px 4px rgba(0,0,0,0.85)' }}>
                   ⚡ LIVE APPLICATION MILESTONES
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(16, 185, 129, 0.25)', padding: isMobile ? '10px 12px' : '12px 16px', borderRadius: '12px', borderLeft: '4px solid #10b981', border: '1px solid rgba(16, 185, 129, 0.4)', gap: '8px' }}>
-                    <span style={{ fontSize: isMobile ? '0.85rem' : '0.92rem', fontWeight: '700', color: '#ffffff', textShadow: '0 1px 4px rgba(0,0,0,0.85)' }}>1. University Admission Offer</span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: '800', background: '#10b981', color: '#000000', padding: '3px 8px', borderRadius: '6px', flexShrink: 0 }}>VERIFIED</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(16, 185, 129, 0.25)', padding: isMobile ? '8px 10px' : '10px 14px', borderRadius: '10px', borderLeft: '3px solid #10b981', border: '1px solid rgba(16, 185, 129, 0.4)', gap: '6px' }}>
+                    <span style={{ fontSize: isMobile ? '0.8rem' : '0.88rem', fontWeight: '700', color: '#ffffff', textShadow: '0 1px 4px rgba(0,0,0,0.85)' }}>1. University Admission Offer</span>
+                    <span style={{ fontSize: '0.65rem', fontWeight: '800', background: '#10b981', color: '#000000', padding: '2px 6px', borderRadius: '4px', flexShrink: 0 }}>VERIFIED</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(0, 102, 255, 0.28)', padding: isMobile ? '10px 12px' : '12px 16px', borderRadius: '12px', borderLeft: '4px solid #0066ff', border: '1px solid rgba(0, 102, 255, 0.45)', gap: '8px' }}>
-                    <span style={{ fontSize: isMobile ? '0.85rem' : '0.92rem', fontWeight: '700', color: '#ffffff', textShadow: '0 1px 4px rgba(0,0,0,0.85)' }}>2. Visa & Financial Guidance</span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: '800', background: 'rgba(0, 102, 255, 0.45)', color: '#ffffff', padding: '3px 8px', borderRadius: '6px', border: '1px solid #60a5fa', flexShrink: 0 }}>FAST-TRACK</span>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(0, 102, 255, 0.28)', padding: isMobile ? '8px 10px' : '10px 14px', borderRadius: '10px', borderLeft: '3px solid #0066ff', border: '1px solid rgba(0, 102, 255, 0.45)', gap: '6px' }}>
+                    <span style={{ fontSize: isMobile ? '0.8rem' : '0.88rem', fontWeight: '700', color: '#ffffff', textShadow: '0 1px 4px rgba(0,0,0,0.85)' }}>2. Visa & Financial Guidance</span>
+                    <span style={{ fontSize: '0.65rem', fontWeight: '800', background: 'rgba(0, 102, 255, 0.45)', color: '#ffffff', padding: '2px 6px', borderRadius: '4px', border: '1px solid #60a5fa', flexShrink: 0 }}>FAST-TRACK</span>
                   </div>
                 </div>
               </div>
