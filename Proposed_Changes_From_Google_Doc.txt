@@ -1,0 +1,31 @@
+APEX Visa Consultancy - Proposed Changes
+
+Based on your Google Document, here is the detailed list of the 7 fixes we will implement next:
+
+1. Fix the Scrolling Flicker:
+   - Issue: The website screen flickers when scrolling upward.
+   - Fix: We will optimize the navigation bar's scroll animations and transitions so the page scrolls perfectly smoothly without any visual glitches or layout shifts.
+
+2. Compact the Hero Section:
+   - Issue: There is excessive spacing between the navigation bar and the hero section, pushing content below the screen.
+   - Fix: We will reduce the top spacing and adjust the sizing of the main heading and statistics cards. This will ensure the entire Hero Section fits cleanly within a single screen view on desktop.
+
+3. Compact the About Section:
+   - Issue: The "About ApexVisa" section contains excessive vertical spacing.
+   - Fix: We will reduce the unnecessary blank space above and below this section so that it is optimized for a single-screen view, keeping it highly readable and visually tight.
+
+4. Update the "7-Step Path to Global Success" Section:
+   - Issue: The automatic animation needs to be replaced with manual hover interactions.
+   - Fix: We will turn off the automatic step-by-step animation by default. Instead, hovering over a step will highlight it. We will also add a sleek "Play" button so users can manually turn on the automatic animation if they prefer.
+
+5. Update Office Address:
+   - Fix: We will update the office address globally (in the footer and contact sections) to:
+     Flat No. 202, 7-1-621, Sahara Apartment, 
+     Besides S.R. Nagar Metro Station, 
+     Sanjeeva Reddy Nagar, Hyderabad, Telangana - 500038
+
+6. Update Contact Number:
+   - Fix: We will update the contact phone number globally to: 090525 27952
+
+7. UI/UX Enhancement & Deployment:
+   - Fix: We will ensure the overall UI/UX remains modern, premium, and polished (matching the Lovable reference site). Once all the above changes are made and verified across desktop, tablet, and mobile, we will push the final code to GitHub and deploy it directly to Vercel.

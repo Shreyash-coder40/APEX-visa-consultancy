@@ -41,7 +41,7 @@ export default function Navbar({ onOpenModal, currentView, setCurrentView }) {
     window.addEventListener('resize', checkMobile);
 
     const handleScroll = () => {
-      setScrolled(window.scrollY > 25);
+      setScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll);
 
@@ -58,8 +58,7 @@ export default function Navbar({ onOpenModal, currentView, setCurrentView }) {
         top: 0, 
         zIndex: 1000, 
         width: '100%', 
-        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-        paddingTop: (!isMobile && scrolled) ? '10px' : '0px'
+        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
       }}
     >
       {/* 1. TOP AUTHORITATIVE CONTACT & STATUS BAR (Hidden on mobile) */}
@@ -115,7 +114,8 @@ export default function Navbar({ onOpenModal, currentView, setCurrentView }) {
         style={{
           width: (!isMobile && scrolled) ? 'calc(100% - 24px)' : '100%',
           maxWidth: (!isMobile && scrolled) ? '1360px' : '100%',
-          margin: (!isMobile && scrolled) ? '0 auto' : '0',
+          margin: '0 auto',
+          transform: (!isMobile && scrolled) ? 'translateY(10px)' : 'translateY(0)',
           transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
         }}
       >

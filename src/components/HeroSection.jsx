@@ -54,8 +54,8 @@ export default function HeroSection({ onOpenModal }) {
   return (
     <section style={{ 
       background: 'linear-gradient(180deg, #f0f7ff 0%, #e8f3ff 50%, #f0f7ff 100%)', 
-      paddingTop: isMobile ? '80px' : (isTablet ? '100px' : '110px'), 
-      paddingBottom: isMobile ? '30px' : '50px', 
+      paddingTop: isMobile ? '60px' : (isTablet ? '70px' : '80px'), 
+      paddingBottom: isMobile ? '20px' : '30px', 
       position: 'relative', 
       overflow: 'hidden',
       color: '#0f172a' 

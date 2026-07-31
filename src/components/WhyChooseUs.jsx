@@ -32,7 +32,7 @@ export default function WhyChooseUs({ onOpenModal }) {
     <div style={{ background: 'linear-gradient(180deg, #f0f7ff 0%, #e8f3ff 50%, #f0f7ff 100%)', color: '#0f172a', overflowX: 'hidden' }}>
       
       {/* 1. ABOUT APEXVISA SECTION */}
-      <section id="about" style={{ padding: isMobile ? '40px 0' : '60px 0', borderBottom: '1px solid #f1f5f9', position: 'relative', overflow: 'hidden' }}>
+      <section id="about" style={{ padding: isMobile ? '30px 0' : '40px 0', borderBottom: '1px solid #f1f5f9', position: 'relative', overflow: 'hidden' }}>
         
         {/* Exclusive Background Image Layer ONLY for About Us section (`#about`) */}
         <div style={{
@@ -159,7 +159,7 @@ export default function WhyChooseUs({ onOpenModal }) {
       </section>
 
       {/* 2. WHY CHOOSE APEXVISA & METRIC COUNTERS SECTION */}
-      <section id="why-us" style={{ padding: isMobile ? '40px 0' : '60px 0', position: 'relative', overflow: 'hidden', borderTop: '1px solid #bfdbfe' }}>
+      <section id="why-us" style={{ padding: isMobile ? '30px 0' : '40px 0', position: 'relative', overflow: 'hidden', borderTop: '1px solid #bfdbfe' }}>
         
         {/* Exclusive Blurred Background Image */}
         <div style={{
